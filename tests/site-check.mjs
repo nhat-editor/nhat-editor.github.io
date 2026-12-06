@@ -43,11 +43,12 @@ test("the social preview is a local 1200×630 branded asset", () => {
   assert.match(source, /height="630"/);
 });
 
-test("selected work follows the real showreel and precedes the biography", () => {
-  const showreel = html.indexOf('id="showreel"');
+test("selected work follows the hero showreel and precedes the biography", () => {
+  const showreel = html.indexOf('class="hero-reel-card"');
   const work = html.indexOf('id="work"');
   const about = html.indexOf('id="about"');
   assert.ok(showreel > -1 && showreel < work && work < about);
+  assert.equal(html.indexOf('id="showreel"'), -1, "duplicate showreel section should be removed");
 });
 
 test("about portrait preserves the source image colors", () => {
@@ -89,7 +90,6 @@ test("translation markup preserves English as the complete baseline", () => {
     "hero.title": "Crafting Visual Stories That Keep Viewers Watching.",
     "hero.watch": "Watch Showreel",
     "hero.start": "Start a Project",
-    "showreel.title": "Featured Showreel",
     "work.title": "Editing Scenarios",
     "work.watchVideo": "Watch Video",
     "about.title.first": "Story first,",
@@ -156,7 +156,7 @@ test("social proof is framed as service expectations rather than testimonials", 
 });
 
 test("heavy video media is deferred until visitor interaction", () => {
-  assert.match(html, /data-showreel-src="https:\/\/www\.youtube\.com\/embed\/BeYzqS5ig2o"/);
+  assert.match(html, /class="hero-reel-card"[^>]+data-video="https:\/\/www\.youtube\.com\/embed\/BeYzqS5ig2o"/);
   assert.doesNotMatch(html, /<iframe[^>]+src=/);
   assert.equal((normalizedHtml.match(/<video class="work-preview" muted loop playsinline preload="none"/g) ?? []).length, 0);
   assert.equal((html.match(/<source data-src="assets\/concepts\/.+-preview\.webm"/g) ?? []).length, 0);

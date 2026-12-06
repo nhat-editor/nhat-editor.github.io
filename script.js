@@ -41,7 +41,7 @@ const translations = {
     "about.cta": "Let’s work together",
     "about.intro.prefix": "I’m",
     "about.intro.suffix": ", a video editor and motion designer focused on clean storytelling, intentional pacing, and motion that supports the message.",
-    "about.kicker": "03 — About Me",
+    "about.kicker": "02 — About Me",
     "about.portraitAlt": "Portrait of Nguyen Quang Nhat",
     "about.principle.detail": "Detail-focused",
     "about.principle.remote": "Remote-ready",
@@ -58,7 +58,7 @@ const translations = {
     "case.brief": "Brief:",
     "case.outcome": "Intended outcome:",
     "contact.email": "Email ↗",
-    "contact.kicker": "06 — Contact",
+    "contact.kicker": "05 — Contact",
     "contact.quick": "Quick Contact",
     "contact.quickLabel": "Jump to quick contact",
     "contact.title.first": "Let’s bring your",
@@ -70,7 +70,7 @@ const translations = {
     "expectations.delivery.body": "Predictable versions, tidy exports, and files prepared for the platforms that matter.",
     "expectations.delivery.title": "Organized delivery",
     "expectations.intro": "Not borrowed testimonials—just the standards I bring to every collaboration.",
-    "expectations.kicker": "05 — Working Together",
+    "expectations.kicker": "04 — Working Together",
     "expectations.story.body": "Effects serve the message. Rhythm, clarity, and audience attention come first.",
     "expectations.story.title": "Story-first decisions",
     "expectations.title": "What clients can expect",
@@ -108,7 +108,7 @@ const translations = {
     "process.delivery.title": "Review & Delivery",
     "process.finish.body": "Captions, graphics, sound design, and grading add clarity and a cohesive finish.",
     "process.finish.title": "Motion, Sound & Color",
-    "process.kicker": "04 — Process",
+    "process.kicker": "03 — Process",
     "process.structure.body": "I shape the narrative and pacing first, so every visual decision supports a strong foundation.",
     "process.structure.title": "Structure & Rough Cut",
     "process.title": "A clear path from brief to delivery",
@@ -126,7 +126,7 @@ const translations = {
     "specialty.soundDesign": "Sound Design",
     "specialty.talkingHead": "Talking Head",
     "work.intro": "Concept studies showing how I think about structure, rhythm, and visual communication.",
-    "work.kicker": "02 — Selected Works",
+    "work.kicker": "01 — Selected Works",
     "work.previewAction": "View Motion Preview",
     "work.previewHint": "Hover to preview",
     "work.camera3d.alt": "3D Camera Motion Graphics",
@@ -175,7 +175,7 @@ const translations = {
     "about.cta": "Cùng hợp tác nhé",
     "about.intro.prefix": "Tôi là",
     "about.intro.suffix": ", một video editor và motion designer tập trung vào kể chuyện mạch lạc, nhịp dựng có chủ đích và các chuyển động tôn lên thông điệp.",
-    "about.kicker": "03 — Giới thiệu",
+    "about.kicker": "02 — Giới thiệu",
     "about.portraitAlt": "Chân dung Nguyen Quang Nhat",
     "about.principle.detail": "Chú trọng chi tiết",
     "about.principle.remote": "Sẵn sàng làm việc từ xa",
@@ -192,7 +192,7 @@ const translations = {
     "case.brief": "Đề bài:",
     "case.outcome": "Mục tiêu:",
     "contact.email": "Email ↗",
-    "contact.kicker": "06 — Liên hệ",
+    "contact.kicker": "05 — Liên hệ",
     "contact.quick": "Liên hệ nhanh",
     "contact.quickLabel": "Chuyển nhanh đến phần liên hệ",
     "contact.title.first": "Cùng biến ý tưởng",
@@ -204,7 +204,7 @@ const translations = {
     "expectations.delivery.body": "Các phiên bản nhất quán, file xuất gọn gàng và đúng chuẩn cho từng nền tảng.",
     "expectations.delivery.title": "Bàn giao có tổ chức",
     "expectations.intro": "Không cần những lời khen có cánh — đây là tiêu chuẩn tôi mang đến trong mỗi lần hợp tác.",
-    "expectations.kicker": "05 — Đồng hành cùng nhau",
+    "expectations.kicker": "04 — Đồng hành cùng nhau",
     "expectations.story.body": "Hiệu ứng phải tôn lên thông điệp. Nhịp điệu, sự rõ ràng và sự chú ý của người xem luôn được đặt lên hàng đầu.",
     "expectations.story.title": "Quyết định dựa trên câu chuyện",
     "expectations.title": "Điều khách hàng có thể mong đợi",
@@ -242,7 +242,7 @@ const translations = {
     "process.delivery.title": "Duyệt & Bàn giao",
     "process.finish.body": "Phụ đề, đồ họa, thiết kế âm thanh và chỉnh màu giúp tăng tính rõ ràng và tạo sự nhất quán cho toàn bộ video.",
     "process.finish.title": "Chuyển động, Âm thanh & Màu sắc",
-    "process.kicker": "04 — Quy trình",
+    "process.kicker": "03 — Quy trình",
     "process.structure.body": "Tôi định hình câu chuyện và nhịp dựng trước để mọi quyết định hình ảnh đều có nền tảng vững chắc.",
     "process.structure.title": "Cấu trúc & Bản dựng thô",
     "process.title": "Lộ trình rõ ràng từ đề bài đến bàn giao",
@@ -260,7 +260,7 @@ const translations = {
     "specialty.soundDesign": "Thiết kế âm thanh",
     "specialty.talkingHead": "Video talking head",
     "work.intro": "Những bản nghiên cứu ý tưởng thể hiện cách tôi tư duy về cấu trúc, nhịp điệu và truyền đạt hình ảnh.",
-    "work.kicker": "02 — Dự án chọn lọc",
+    "work.kicker": "01 — Dự án chọn lọc",
     "work.previewAction": "Xem bản xem trước",
     "work.previewHint": "Rê chuột để xem trước",
     "work.camera3d.alt": "Đồ họa Camera 3D",
@@ -631,13 +631,23 @@ $$(".work-card").forEach((card) => {
 
 const heroReelCard = $(".hero-reel-card[data-video]");
 if (heroReelCard) {
-  const openHeroReel = () => openModal(heroReelCard.dataset.video, heroReelCard.dataset.title, heroReelCard);
-  heroReelCard.addEventListener("click", openHeroReel);
+  const openHeroReel = (trigger = heroReelCard) => {
+    openModal(heroReelCard.dataset.video, heroReelCard.dataset.title, trigger);
+    trackEvent("play_showreel");
+  };
+  heroReelCard.addEventListener("click", () => openHeroReel(heroReelCard));
   heroReelCard.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      openHeroReel();
+      openHeroReel(heroReelCard);
     }
+  });
+  $$('[data-open-showreel], a[href="#showreel"]').forEach((trigger) => {
+    trigger.addEventListener("click", (event) => {
+      event.preventDefault();
+      setMenuOpen(false);
+      openHeroReel(trigger);
+    });
   });
 }
 modalClose?.addEventListener("click", closeModal);
