@@ -423,54 +423,93 @@ if (dot && ring && hoverCapable.matches && !reducedMotion.matches) {
   let mouseY = 0;
   let ringX = 0;
   let ringY = 0;
+  let ringScale = 1;
+  let targetScale = 1;
+  let cursorVisible = false;
   let ringRaf = null;
 
   function animateRing() {
-    ringX += (mouseX - ringX) * 0.15;
-    ringY += (mouseY - ringY) * 0.15;
-    ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
-    if (Math.abs(mouseX - ringX) > 0.1 || Math.abs(mouseY - ringY) > 0.1) {
+    ringX += (mouseX - ringX) * 0.16;
+    ringY += (mouseY - ringY) * 0.16;
+    ringScale += (targetScale - ringScale) * 0.18;
+    ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%) scale(${ringScale})`;
+    if (
+      Math.abs(mouseX - ringX) > 0.1 ||
+      Math.abs(mouseY - ringY) > 0.1 ||
+      Math.abs(targetScale - ringScale) > 0.005
+    ) {
       ringRaf = window.requestAnimationFrame(animateRing);
     } else {
       ringRaf = null;
     }
   }
 
+  function scheduleRing() {
+    if (ringRaf === null) ringRaf = window.requestAnimationFrame(animateRing);
+  }
+
   window.addEventListener("mousemove", (event) => {
     mouseX = event.clientX;
     mouseY = event.clientY;
-    dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
-    if (ringRaf === null) {
-      ringRaf = window.requestAnimationFrame(animateRing);
+    if (!cursorVisible) {
+      cursorVisible = true;
+      ringX = mouseX;
+      ringY = mouseY;
+      dot.classList.add("is-visible");
+      ring.classList.add("is-visible");
     }
+    dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+    scheduleRing();
+  }, { passive: true });
+
+  document.addEventListener("mouseleave", () => {
+    cursorVisible = false;
+    dot.classList.remove("is-visible");
+    ring.classList.remove("is-visible");
   });
 
   $$("a, button, [data-cursor='hover'], [data-cursor='play']").forEach((element) => {
-    element.addEventListener("mouseenter", () => ring.classList.add("hover"));
-    element.addEventListener("mouseleave", () => ring.classList.remove("hover"));
+    element.addEventListener("mouseenter", () => {
+      ring.classList.add("hover");
+      targetScale = 1.65;
+      scheduleRing();
+    });
+    element.addEventListener("mouseleave", () => {
+      ring.classList.remove("hover");
+      targetScale = 1;
+      scheduleRing();
+    });
   });
 
   $$(".magnetic").forEach((button) => {
     button.addEventListener("mousemove", (event) => {
       const bounds = button.getBoundingClientRect();
-      button.style.transform = `translate(${(event.clientX - bounds.left - bounds.width / 2) * 0.3}px, ${(event.clientY - bounds.top - bounds.height / 2) * 0.4}px)`;
-    });
+      button.style.transform = `translate3d(${(event.clientX - bounds.left - bounds.width / 2) * 0.25}px, ${(event.clientY - bounds.top - bounds.height / 2) * 0.35}px, 0)`;
+    }, { passive: true });
     button.addEventListener("mouseleave", () => { button.style.transform = ""; });
   });
 }
 
-/* ---------- Smooth anchors ---------- */
+/* ---------- Smooth anchors (desktop pointer only; native touch scroll on mobile) ---------- */
 let lenis = null;
-if (!reducedMotion.matches && typeof Lenis !== "undefined") {
+if (!reducedMotion.matches && hoverCapable.matches && typeof Lenis !== "undefined") {
   lenis = new Lenis({
-    duration: 1.2,
+    duration: 1.05,
     easing: (time) => Math.min(1, 1.001 - Math.pow(2, -10 * time)),
     smoothWheel: true,
   });
-  (function raf(time) {
-    lenis.raf(time);
-    window.requestAnimationFrame(raf);
-  })(performance.now());
+  if (typeof gsap !== "undefined") {
+    if (typeof ScrollTrigger !== "undefined") {
+      lenis.on("scroll", ScrollTrigger.update);
+    }
+    gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  } else {
+    (function raf(time) {
+      lenis.raf(time);
+      window.requestAnimationFrame(raf);
+    })(performance.now());
+  }
 }
 
 $$('a[href^="#"]').forEach((link) => {
