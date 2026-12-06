@@ -86,8 +86,8 @@
       var isVi = saved === "vi" || (!saved && (/^vi\b/i.test(navigator.language || "") || ["Asia/Ho_Chi_Minh", "Asia/Saigon"].includes(Intl.DateTimeFormat().resolvedOptions().timeZone)));
       if (isVi) {
         document.documentElement.lang = "vi";
-        document.getElementById("title").textContent = "Trang này không tồn tại.";
-        document.getElementById("desc").textContent = "Đường dẫn bạn đang tìm không có hoặc đã được chuyển đi.";
+        document.getElementById("title").textContent = "Không tìm thấy khung hình này.";
+        document.getElementById("desc").textContent = "Trang bạn đang tìm không tồn tại hoặc đã được chuyển đi.";
         document.getElementById("cta").textContent = "Quay lại Portfolio ↑";
       }
     })();

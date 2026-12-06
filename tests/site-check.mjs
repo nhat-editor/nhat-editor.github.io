@@ -87,14 +87,14 @@ test("translation markup preserves English as the complete baseline", () => {
     "nav.why": "Why Me",
     "nav.contact": "Contact",
     "hero.kicker": "Available worldwide",
-    "hero.title": "Crafting Visual Stories That Keep Viewers Watching.",
+    "hero.title": "Visual Stories That Keep Viewers Watching.",
     "hero.watch": "Watch Showreel",
     "hero.start": "Start a Project",
-    "work.title": "Editing Scenarios",
+    "work.title": "Selected Works",
     "work.watchVideo": "Watch Video",
     "about.title.first": "Story first,",
-    "process.title": "A clear path from brief to delivery",
-    "expectations.title": "What clients can expect",
+    "process.title": "A clear workflow from brief to delivery",
+    "expectations.title": "What you can expect",
     "contact.title.first": "Let’s bring your",
     "footer.top": "Back to top ↑",
   };
@@ -143,15 +143,15 @@ test("five work cards use local poster assets without placeholder media", () => 
   }
 });
 
-test("concept copy avoids fabricated proof and sets an intended outcome", () => {
+test("concept copy avoids fabricated proof and sets a clear goal", () => {
   assert.equal((html.match(/class="case-study"/g) ?? []).length, 5);
-  assert.equal((html.match(/Intended outcome:/g) ?? []).length, 5);
+  assert.equal((html.match(/Goal:/g) ?? []).length, 5);
   assert.doesNotMatch(html, /Happy Clients|Videos Delivered|150\+|40\+/);
 });
 
 test("social proof is framed as service expectations rather than testimonials", () => {
   assert.match(html, /id="expectations"/);
-  assert.match(normalizedHtml, /What clients can expect/);
+  assert.match(normalizedHtml, /What you can expect/);
   assert.doesNotMatch(html, /testimonials-swiper|client-logo/);
 });
 
