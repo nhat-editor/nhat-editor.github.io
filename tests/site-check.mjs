@@ -85,7 +85,8 @@ test("translation markup preserves English as the complete baseline", () => {
     "nav.process": "Process",
     "nav.why": "Why Me",
     "nav.contact": "Contact",
-    "hero.kicker": "Portfolio · Available worldwide",
+    "hero.kicker": "Available worldwide",
+    "hero.title": "Crafting Visual Stories That Keep Viewers Watching.",
     "hero.watch": "Watch Showreel",
     "hero.start": "Start a Project",
     "showreel.title": "Featured Showreel",
@@ -128,7 +129,8 @@ test("both language dictionaries cover every markup key", () => {
       assert.ok(translations[language][key].length > 0, `${language}.${key} should not be empty`);
     }
   }
-  assert.equal(translations.vi["footer.copyright"], "© 2026 Nguyen Quang Nhat. Bảo lưu mọi quyền.");
+  assert.equal(translations.vi["footer.copyright"], "© 2026 Nguyen Quang Nhat");
+  assert.equal(translations.en["footer.copyright"], "© 2026 Nguyen Quang Nhat");
   assert.match(script, /const LANGUAGE_STORAGE_KEY = "portfolio-language";/);
 });
 
@@ -211,6 +213,7 @@ test("contact.html provides external contact channels and is marked noindex", ()
   const contactHtml = readFileSync("contact.html", "utf8");
   assert.match(contactHtml, /<meta name="robots" content="noindex, nofollow"/);
   assert.match(contactHtml, /mailto:Nhatfreelancer\.dv@gmail\.com/);
-  assert.match(contactHtml, /zalo\.me\//);
-  assert.match(contactHtml, /wa\.me\//);
+  assert.match(contactHtml, /zalo\.me\/0792966957/);
+  assert.match(contactHtml, /wa\.me\/84792966957/);
+  assert.doesNotMatch(contactHtml, /upwork\.com\/freelancers\/|github\.com\/nhat-editor/i);
 });

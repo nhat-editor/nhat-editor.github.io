@@ -62,7 +62,7 @@ const translations = {
     "contact.quick": "Quick Contact",
     "contact.quickLabel": "Jump to quick contact",
     "contact.title.first": "Let’s bring your",
-    "contact.title.second": "video ideas to life",
+    "contact.title.second": "video ideas to life.",
     "contact.upwork": "Upwork ↗",
     "contact.upworkCta": "Hire me on Upwork ↗",
     "expectations.communication.body": "Practical updates, direct questions, and no mystery around the next step.",
@@ -74,12 +74,15 @@ const translations = {
     "expectations.story.body": "Effects serve the message. Rhythm, clarity, and audience attention come first.",
     "expectations.story.title": "Story-first decisions",
     "expectations.title": "What clients can expect",
-    "footer.copyright": "© 2026 Nguyen Quang Nhat. All rights reserved.",
+    "footer.copyright": "© 2026 Nguyen Quang Nhat",
     "footer.top": "Back to top ↑",
-    "hero.kicker": "Portfolio · Available worldwide",
+    "hero.kicker": "Available worldwide",
+    "hero.reelChip": "3D CAMERA · 60FPS",
     "hero.specialtiesLabel": "Editing specialties",
     "hero.start": "Start a Project",
-    "hero.subtitle": "Video Editor & Motion Designer crafting clean, fast-paced edits and visual stories that make every second earn attention.",
+    "hero.subtitle": "Video Editor & Motion Designer specializing in Talking Head, Documentary & 3D Camera Motion.",
+    "hero.title": "Crafting Visual Stories That Keep Viewers Watching.",
+    "hero.tools": "DaVinci Resolve Studio · Fusion 3D · Color & Sound",
     "hero.watch": "Watch Showreel",
     "language.label": "Language",
     "meta.description": "Video editor and motion designer creating story-first talking head videos, product films, social campaigns, and clean motion graphics for international clients.",
@@ -193,7 +196,7 @@ const translations = {
     "contact.quick": "Liên hệ nhanh",
     "contact.quickLabel": "Chuyển nhanh đến phần liên hệ",
     "contact.title.first": "Cùng biến ý tưởng",
-    "contact.title.second": "thành thước phim",
+    "contact.title.second": "thành thước phim.",
     "contact.upwork": "Upwork ↗",
     "contact.upworkCta": "Thuê tôi qua Upwork ↗",
     "expectations.communication.body": "Cập nhật tiến độ thực tế, trao đổi thẳng thắn và luôn minh bạch về các bước tiếp theo.",
@@ -205,12 +208,15 @@ const translations = {
     "expectations.story.body": "Hiệu ứng phải tôn lên thông điệp. Nhịp điệu, sự rõ ràng và sự chú ý của người xem luôn được đặt lên hàng đầu.",
     "expectations.story.title": "Quyết định dựa trên câu chuyện",
     "expectations.title": "Điều khách hàng có thể mong đợi",
-    "footer.copyright": "© 2026 Nguyen Quang Nhat. Bảo lưu mọi quyền.",
+    "footer.copyright": "© 2026 Nguyen Quang Nhat",
     "footer.top": "Về đầu trang ↑",
-    "hero.kicker": "Portfolio · Sẵn sàng hợp tác toàn cầu",
+    "hero.kicker": "Sẵn sàng nhận dự án toàn cầu",
+    "hero.reelChip": "3D CAMERA · 60FPS",
     "hero.specialtiesLabel": "Chuyên môn dựng phim",
     "hero.start": "Bắt đầu dự án",
-    "hero.subtitle": "Video Editor & Motion Designer tạo nên những bản dựng gọn gàng, nhịp điệu cuốn hút và câu chuyện hình ảnh khiến mọi khung hình đều đáng giá.",
+    "hero.subtitle": "Video Editor & Motion Designer chuyên dựng Talking Head, Phim tài liệu & Đồ họa Camera 3D.",
+    "hero.title": "Dựng câu chuyện hình ảnh giữ chân người xem.",
+    "hero.tools": "DaVinci Resolve Studio · Fusion 3D · Màu sắc & Âm thanh",
     "hero.watch": "Xem showreel",
     "language.label": "Ngôn ngữ",
     "meta.description": "Video editor và motion designer chuyên video talking head, phim sản phẩm, chiến dịch mạng xã hội và motion graphics cho khách hàng quốc tế.",
@@ -439,7 +445,7 @@ if (dot && ring && hoverCapable.matches && !reducedMotion.matches) {
     }
   });
 
-  $$("a, button, [data-cursor='hover']").forEach((element) => {
+  $$("a, button, [data-cursor='hover'], [data-cursor='play']").forEach((element) => {
     element.addEventListener("mouseenter", () => ring.classList.add("hover"));
     element.addEventListener("mouseleave", () => ring.classList.remove("hover"));
   });
@@ -622,6 +628,18 @@ $$(".work-card").forEach((card) => {
     openModal(button.dataset.video, button.dataset.title, button);
   });
 });
+
+const heroReelCard = $(".hero-reel-card[data-video]");
+if (heroReelCard) {
+  const openHeroReel = () => openModal(heroReelCard.dataset.video, heroReelCard.dataset.title, heroReelCard);
+  heroReelCard.addEventListener("click", openHeroReel);
+  heroReelCard.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openHeroReel();
+    }
+  });
+}
 modalClose?.addEventListener("click", closeModal);
 modal?.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
 

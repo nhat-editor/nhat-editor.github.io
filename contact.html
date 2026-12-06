@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
     rel="stylesheet" />
   <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="style.css" />
@@ -112,21 +112,57 @@
         <div class="hero-motion"><span></span><span></span><span></span></div>
         <div class="hero-vignette"></div>
       </div>
-      <div class="hero-content">
-        <p class="hero-kicker" data-reveal data-i18n="hero.kicker">Portfolio · Available worldwide</p>
-        <h1 class="hero-title" id="hero-title"><span class="line"><span data-reveal>Nguyen</span></span><span
-            class="line"><span data-reveal>Quang Nhat</span></span></h1>
-        <p class="hero-sub" data-reveal data-i18n="hero.subtitle">Video Editor &amp; Motion Designer crafting clean,
-          fast-paced edits and visual stories that make every second earn attention.</p>
-        <div class="hero-cta" data-reveal>
-          <a href="#showreel" class="btn btn-primary magnetic" data-cursor="hover"><span data-i18n="hero.watch">Watch
-              Showreel</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8 5v14l11-7z" fill="currentColor" />
-            </svg></a>
-          <a href="#contact" class="btn btn-ghost magnetic" data-cursor="hover"><span data-i18n="hero.start">Start a
-              Project</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" />
-            </svg></a>
+      <div class="hero-content hero-split">
+        <div class="hero-left">
+          <p class="hero-kicker hero-badge" data-reveal>
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.kicker">Available worldwide</span>
+          </p>
+          <h1 class="hero-title" id="hero-title" data-reveal data-i18n="hero.title">Crafting Visual Stories That Keep
+            Viewers Watching.</h1>
+          <p class="hero-sub" data-reveal><strong class="hero-name">Nguyen Quang Nhat</strong> — <span
+              data-i18n="hero.subtitle">Video Editor &amp; Motion Designer specializing in Talking Head, Documentary
+              &amp; 3D Camera Motion.</span></p>
+          <div class="hero-cta" data-reveal>
+            <a href="#showreel" class="btn btn-primary magnetic" data-cursor="hover"><span data-i18n="hero.watch">Watch
+                Showreel</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z" fill="currentColor" />
+              </svg></a>
+            <a href="#contact" class="btn btn-ghost magnetic" data-cursor="hover"><span data-i18n="hero.start">Start a
+                Project</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" />
+              </svg></a>
+          </div>
+          <p class="hero-tools" data-reveal data-i18n="hero.tools">DaVinci Resolve Studio · Fusion 3D · Color &amp;
+            Sound</p>
+        </div>
+        <div class="hero-right" data-reveal>
+          <div class="hero-reel-card" role="button" tabindex="0"
+            data-video="https://www.youtube.com/embed/BeYzqS5ig2o" data-title="Featured Showreel"
+            data-i18n-attr="data-title:showreel.title;aria-label:showreel.playLabel"
+            aria-label="Play Nguyen Quang Nhat's showreel" data-cursor="play">
+            <div class="hero-reel-media">
+              <img src="assets/showreel-poster.webp" alt="Nguyen Quang Nhat video editing showreel" width="640"
+                height="360" decoding="async" fetchpriority="high" data-i18n-attr="alt:showreel.posterAlt" />
+              <span class="hero-reel-chip" data-i18n="hero.reelChip">3D CAMERA · 60FPS</span>
+              <span class="hero-reel-play" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" fill="currentColor" />
+                </svg>
+              </span>
+            </div>
+            <div class="hero-reel-bar" aria-hidden="true">
+              <span class="hero-reel-mini-play">
+                <svg width="12" height="12" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" fill="currentColor" />
+                </svg>
+              </span>
+              <div class="hero-waveform">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="hero-reel-tc">SHOWREEL</span>
+            </div>
+          </div>
         </div>
       </div>
       <div class="hero-marquee" aria-label="Editing specialties" data-i18n-attr="aria-label:hero.specialtiesLabel">
@@ -445,16 +481,14 @@
         <div class="socials" data-reveal><a href="mailto:Nhatfreelancer.dv@gmail.com" data-cursor="hover"
             data-i18n="contact.email">Email ↗</a><a href="https://zalo.me/0792966957" target="_blank"
             rel="noopener" data-cursor="hover">Zalo ↗</a><a href="https://wa.me/84792966957" target="_blank"
-            rel="noopener" data-cursor="hover">WhatsApp ↗</a><a
-            href="https://www.upwork.com/freelancers/your-upwork-id" target="_blank" rel="noopener"
-            data-cursor="hover" data-i18n="contact.upwork">Upwork ↗</a></div>
+            rel="noopener" data-cursor="hover">WhatsApp ↗</a></div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner"><span data-i18n="footer.copyright">© 2026 Nguyen Quang Nhat. All rights
-        reserved.</span><a href="#home" data-cursor="hover" data-i18n="footer.top">Back to top ↑</a></div>
+    <div class="container footer-inner"><span data-i18n="footer.copyright">© 2026 Nguyen Quang Nhat</span><a
+        href="#home" data-cursor="hover" data-i18n="footer.top">Back to top ↑</a></div>
   </footer>
   <a href="#contact" class="floating-contact magnetic" data-cursor="hover"
     aria-label="Jump to quick contact" data-i18n-attr="aria-label:contact.quickLabel">
