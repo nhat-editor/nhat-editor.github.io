@@ -198,272 +198,155 @@
 
     <section class="work" id="work" aria-labelledby="work-title">
       <div class="container">
-        <div class="section-head work-head-row">
-          <div>
-            <p class="section-kicker" data-reveal data-i18n="work.kicker">01 — Portfolio</p>
-            <h2 class="section-title" id="work-title" data-reveal data-i18n="work.title">Selected Works</h2>
-            <p class="section-intro" data-reveal data-i18n="work.intro">A look at how I handle pacing, motion design, and
-              storytelling across different video formats.</p>
-          </div>
-          <div class="work-controls" data-reveal aria-label="Project carousel controls">
-            <span class="work-counter" id="workCounter" aria-live="polite">01 / 07</span>
-            <div class="work-arrows">
-              <button type="button" class="work-arrow" id="workPrev" aria-label="Previous project"
-                data-i18n-attr="aria-label:work.prevLabel" data-cursor="hover" disabled>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M19 12H5M12 19l-7-7 7-7" />
-                </svg>
-              </button>
-              <button type="button" class="work-arrow" id="workNext" aria-label="Next project"
-                data-i18n-attr="aria-label:work.nextLabel" data-cursor="hover">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </button>
+        <div class="section-head">
+          <p class="section-kicker" data-reveal data-i18n="work.kicker">01 — Portfolio</p>
+          <h2 class="section-title" id="work-title" data-reveal data-i18n="work.title">Selected Works</h2>
+          <p class="section-intro" data-reveal data-i18n="work.intro">A look at how I handle pacing, motion design, and
+            storytelling across different video formats.</p>
+        </div>
+
+        <div class="work-theater" id="workTheater" data-reveal>
+          <div class="theater-stage" id="theaterStage">
+            <div class="theater-backdrop" aria-hidden="true">
+              <img id="theaterImg" src="assets/work-sfx-motion.webp" alt="SFX &amp; UI Motion Graphics" width="1280"
+                height="720" decoding="async" />
+              <div class="theater-scrim"></div>
+            </div>
+
+            <button type="button" class="theater-arrow theater-arrow--prev" id="workPrev"
+              aria-label="Previous project" data-i18n-attr="aria-label:work.prevLabel" data-cursor="hover">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <button type="button" class="theater-arrow theater-arrow--next" id="workNext" aria-label="Next project"
+              data-i18n-attr="aria-label:work.nextLabel" data-cursor="hover">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+
+            <div class="theater-info" id="theaterInfo">
+              <div class="theater-meta">
+                <span class="theater-counter" id="workCounter">02 / 07</span>
+                <span class="theater-duration" id="theaterDuration">00:20</span>
+                <ul class="theater-tags" id="theaterTags">
+                  <li>DaVinci Resolve</li>
+                  <li data-i18n="specialty.soundDesign">Sound Design</li>
+                </ul>
+              </div>
+              <h3 class="theater-title" id="theaterTitle" data-i18n="work.sfx1.title">SFX &amp; UI Motion Graphics</h3>
+              <div class="theater-case" id="theaterCase">
+                <p><strong data-i18n="case.brief">Brief:</strong> <span id="theaterBrief"
+                    data-i18n="work.sfx1.brief">Pair crisp UI motion graphics with tactile sound effects built in
+                    DaVinci Resolve.</span></p>
+                <p><strong data-i18n="case.approach">Approach:</strong> <span id="theaterApproach"
+                    data-i18n="work.sfx1.approach">Halftone UI animation, frame-accurate SFX hits, and tight
+                    audio-visual rhythm.</span></p>
+                <p><strong data-i18n="case.outcome">Goal:</strong> <span id="theaterOutcome"
+                    data-i18n="work.sfx1.outcome">Every visual move feels snappy, tactile, and immediately
+                    engaging.</span></p>
+              </div>
+              <p class="theater-vault-desc" id="theaterVaultDesc" hidden data-i18n="work.vault.desc">Browse the complete
+                Google Drive collection — extra client edits, documentaries, AI workflows, and color tests.</p>
+              <div class="theater-actions">
+                <button type="button" class="btn btn-primary theater-play-btn magnetic" id="theaterPlayBtn"
+                  data-video="https://www.youtube.com/embed/hQsFsCbcP1c" data-title="SFX &amp; UI Motion Graphics"
+                  data-cursor="play">
+                  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" fill="currentColor" />
+                  </svg>
+                  <span data-i18n="work.watchVideo">Watch Video</span>
+                </button>
+                <a class="btn theater-vault-btn magnetic" id="theaterVaultBtn"
+                  href="https://drive.google.com/drive/folders/14l1jalR6llyBKvd2F3CtHv8CDL-dXqCZ?usp=sharing"
+                  target="_blank" rel="noopener" data-cursor="hover" hidden>
+                  <span data-i18n="work.vault.cta">Open Google Drive Archive ↗</span>
+                </a>
+                <a class="btn btn-ghost theater-drive-shortcut" id="theaterDriveShortcut"
+                  href="https://drive.google.com/drive/folders/14l1jalR6llyBKvd2F3CtHv8CDL-dXqCZ?usp=sharing"
+                  target="_blank" rel="noopener" data-cursor="hover">
+                  <span data-i18n="work.vault.shortcut">All Projects (Drive) ↗</span>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="work-carousel-wrap" id="workCarouselWrap">
-        <div class="work-grid work-carousel" id="workGrid">
 
-          <!-- Card 1: Full Project Archive (Google Drive) -->
-          <a class="work-card work-card--vault" data-reveal
-            href="https://drive.google.com/drive/folders/14l1jalR6llyBKvd2F3CtHv8CDL-dXqCZ?usp=sharing"
-            target="_blank" rel="noopener" data-cursor="hover">
-            <div class="vault-top">
-              <span class="vault-icon" aria-hidden="true">
+          <div class="theater-thumbs" id="theaterThumbs" role="tablist" aria-label="Select project">
+            <button type="button" class="theater-thumb theater-thumb--vault" role="tab" aria-selected="false"
+              data-project-id="vault" data-cursor="hover">
+              <span class="thumb-media thumb-media--vault">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round">
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
                 </svg>
+                <span class="thumb-dur thumb-dur--ai">DRIVE</span>
               </span>
-              <span class="vault-badge" data-i18n="work.vault.badge">✦ Full Archive · Drive</span>
-            </div>
-            <div class="vault-content">
-              <h3 class="vault-title" data-i18n="work.vault.title">Full Project Archive</h3>
-              <p class="vault-desc" data-i18n="work.vault.desc">Browse the complete Google Drive collection — extra
-                client edits, documentaries, AI workflows, and color tests.</p>
-              <ul class="vault-chips">
-                <li data-i18n="work.vault.chip1">Documentary + AI</li>
-                <li data-i18n="work.vault.chip2">Motion Tests</li>
-                <li data-i18n="work.vault.chip3">Color Reels</li>
-              </ul>
-            </div>
-            <span class="vault-cta" data-i18n="work.vault.cta">Open Google Drive Archive ↗</span>
-          </a>
+              <span class="thumb-label" data-i18n="work.vault.title">Full Project Archive</span>
+            </button>
 
-          <!-- Card 2: SFX & UI Motion Graphics (Video 11) -->
-          <article class="work-card" data-reveal>
-            <div class="work-thumb">
-              <img src="assets/work-sfx-motion.webp" alt="SFX &amp; UI Motion Graphics"
-                width="1280" height="720" loading="lazy" decoding="async" data-i18n-attr="alt:work.sfx1.alt" />
-              <span class="work-duration" aria-hidden="true">00:20</span>
-              <span class="work-play-dot" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+            <button type="button" class="theater-thumb" role="tab" aria-selected="true" data-project-id="sfx1"
+              data-cursor="hover">
+              <span class="thumb-media">
+                <img src="assets/work-sfx-motion.webp" alt="SFX &amp; UI Motion Graphics" width="1280" height="720"
+                  loading="lazy" decoding="async" data-i18n-attr="alt:work.sfx1.alt" />
+                <span class="thumb-dur">00:20</span>
               </span>
-              <div class="work-overlay">
-                <h3 class="work-title" data-i18n="work.sfx1.title">SFX &amp; UI Motion Graphics</h3>
-              </div>
-            </div>
-            <div class="work-body">
-              <ul class="work-tags">
-                <li>DaVinci Resolve</li>
-                <li data-i18n="specialty.soundDesign">Sound Design</li>
-              </ul>
-              <div class="case-study">
-                <p><strong data-i18n="case.brief">Brief:</strong> <span data-i18n="work.sfx1.brief">Pair crisp UI
-                    motion graphics with tactile sound effects built in DaVinci Resolve.</span></p>
-                <p><strong data-i18n="case.approach">Approach:</strong> <span data-i18n="work.sfx1.approach">Halftone
-                    UI animation, frame-accurate SFX hits, and tight audio-visual rhythm.</span></p>
-                <p><strong data-i18n="case.outcome">Goal:</strong> <span data-i18n="work.sfx1.outcome">Every visual
-                    move feels snappy, tactile, and immediately engaging.</span></p>
-              </div>
-              <button class="btn btn-ghost work-btn" type="button"
-                data-video="https://www.youtube.com/embed/hQsFsCbcP1c" data-title="SFX &amp; UI Motion Graphics"
-                data-i18n-attr="data-title:work.sfx1.buttonTitle">
-                <span data-i18n="work.watchVideo">Watch Video</span>
-              </button>
-            </div>
-          </article>
+              <span class="thumb-label" data-i18n="work.sfx1.title">SFX &amp; UI Motion Graphics</span>
+            </button>
 
-          <!-- Card 3: DaVinci Resolve Motion Graphics -->
-          <article class="work-card" data-reveal>
-            <div class="work-thumb">
-              <img src="assets/work-anim1.webp" alt="Motion Graphics in DaVinci Resolve"
-                width="1280" height="720" loading="lazy" decoding="async" data-i18n-attr="alt:work.anim1.alt" />
-              <span class="work-duration" aria-hidden="true">00:24</span>
-              <span class="work-play-dot" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+            <button type="button" class="theater-thumb" role="tab" aria-selected="false" data-project-id="anim1"
+              data-cursor="hover">
+              <span class="thumb-media">
+                <img src="assets/work-anim1.webp" alt="Motion Graphics in DaVinci Resolve" width="1280" height="720"
+                  loading="lazy" decoding="async" data-i18n-attr="alt:work.anim1.alt" />
+                <span class="thumb-dur">00:24</span>
               </span>
-              <div class="work-overlay">
-                <h3 class="work-title" data-i18n="work.anim1.title">DaVinci Resolve Motion Graphics</h3>
-              </div>
-            </div>
-            <div class="work-body">
-              <ul class="work-tags">
-                <li>DaVinci Resolve</li>
-                <li data-i18n="specialty.motionGraphics">Motion Graphics</li>
-              </ul>
-              <div class="case-study">
-                <p><strong data-i18n="case.brief">Brief:</strong> <span data-i18n="work.anim1.brief">Bring key ideas to
-                    life with custom motion graphics built natively in DaVinci Resolve.</span></p>
-                <p><strong data-i18n="case.approach">Approach:</strong> <span data-i18n="work.anim1.approach">Smooth
-                    easing, crisp typography, and custom Fusion animations.</span></p>
-                <p><strong data-i18n="case.outcome">Goal:</strong> <span data-i18n="work.anim1.outcome">A crisp,
-                    high-energy sequence that keeps the message clear and engaging.</span></p>
-              </div>
-              <button class="btn btn-ghost work-btn" type="button"
-                data-video="https://www.youtube.com/embed/9LsYHDiBpqc" data-title="DaVinci Resolve Motion Graphics"
-                data-i18n-attr="data-title:work.anim1.buttonTitle">
-                <span data-i18n="work.watchVideo">Watch Video</span>
-              </button>
-            </div>
-          </article>
+              <span class="thumb-label" data-i18n="work.anim1.title">DaVinci Resolve Motion Graphics</span>
+            </button>
 
-          <!-- Card 2: Talking-Head Editing -->
-          <article class="work-card" data-reveal>
-            <div class="work-thumb">
-              <img src="assets/work-talking-head.webp" alt="Talking-Head Video Editing" width="1280"
-                height="720" loading="lazy" decoding="async" data-i18n-attr="alt:work.video6.alt" />
-              <span class="work-duration" aria-hidden="true">00:20</span>
-              <span class="work-play-dot" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+            <button type="button" class="theater-thumb" role="tab" aria-selected="false" data-project-id="video6"
+              data-cursor="hover">
+              <span class="thumb-media">
+                <img src="assets/work-talking-head.webp" alt="Talking-Head Video Editing" width="1280" height="720"
+                  loading="lazy" decoding="async" data-i18n-attr="alt:work.video6.alt" />
+                <span class="thumb-dur">00:20</span>
               </span>
-              <div class="work-overlay">
-                <h3 class="work-title" data-i18n="work.video6.title">Talking-Head Editing</h3>
-              </div>
-            </div>
-            <div class="work-body">
-              <ul class="work-tags">
-                <li>DaVinci Resolve</li>
-                <li data-i18n="specialty.dynamicCaptions">Kinetic Captions</li>
-              </ul>
-              <div class="case-study">
-                <p><strong data-i18n="case.brief">Brief:</strong> <span data-i18n="work.video6.brief">Turn raw A-roll
-                    into a tight, engaging talking-head video ready for YouTube.</span></p>
-                <p><strong data-i18n="case.approach">Approach:</strong> <span data-i18n="work.video6.approach">Crisp
-                    jump cuts, kinetic captions, and seamless visual transitions.</span></p>
-                <p><strong data-i18n="case.outcome">Goal:</strong> <span data-i18n="work.video6.outcome">Strong viewer
-                    retention without distracting from the speaker.</span></p>
-              </div>
-              <button class="btn btn-ghost work-btn" type="button"
-                data-video="https://www.youtube.com/embed/xCT3bhYNHpM" data-title="Talking-Head Editing"
-                data-i18n-attr="data-title:work.video6.buttonTitle">
-                <span data-i18n="work.watchVideo">Watch Video</span>
-              </button>
-            </div>
-          </article>
+              <span class="thumb-label" data-i18n="work.video6.title">Talking-Head Editing</span>
+            </button>
 
-          <!-- Card 3: Color Grading -->
-          <article class="work-card" data-reveal>
-            <div class="work-thumb">
-              <img src="assets/work-color-grading.webp" alt="DaVinci Resolve Color Grading" width="1280"
-                height="720" loading="lazy" decoding="async" data-i18n-attr="alt:work.color1.alt" />
-              <span class="work-duration" aria-hidden="true">01:00</span>
-              <span class="work-play-dot" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+            <button type="button" class="theater-thumb" role="tab" aria-selected="false" data-project-id="color1"
+              data-cursor="hover">
+              <span class="thumb-media">
+                <img src="assets/work-color-grading.webp" alt="DaVinci Resolve Color Grading" width="1280" height="720"
+                  loading="lazy" decoding="async" data-i18n-attr="alt:work.color1.alt" />
+                <span class="thumb-dur">01:00</span>
               </span>
-              <div class="work-overlay">
-                <h3 class="work-title" data-i18n="work.color1.title">Color Grading</h3>
-              </div>
-            </div>
-            <div class="work-body">
-              <ul class="work-tags">
-                <li>DaVinci Resolve</li>
-                <li data-i18n="specialty.colorGrading">Color Grading</li>
-              </ul>
-              <div class="case-study">
-                <p><strong data-i18n="case.brief">Brief:</strong> <span data-i18n="work.color1.brief">Balance skin
-                    tones and transform flat footage into a natural, cinematic grade.</span></p>
-                <p><strong data-i18n="case.approach">Approach:</strong> <span data-i18n="work.color1.approach">Targeted
-                    hue correction, contrast shaping, and clean skin-tone preservation in DaVinci Resolve.</span></p>
-                <p><strong data-i18n="case.outcome">Goal:</strong> <span data-i18n="work.color1.outcome">Deliver a
-                    lifelike, filmic look with consistent color and rich texture.</span></p>
-              </div>
-              <button class="btn btn-ghost work-btn" type="button"
-                data-video="https://www.youtube.com/embed/zfupyAZHkVg" data-title="Color Grading"
-                data-i18n-attr="data-title:work.color1.buttonTitle">
-                <span data-i18n="work.watchVideo">Watch Video</span>
-              </button>
-            </div>
-          </article>
+              <span class="thumb-label" data-i18n="work.color1.title">Color Grading</span>
+            </button>
 
-          <!-- Card 4: Faceless Video Editing (+ AI) -->
-          <article class="work-card" data-reveal>
-            <div class="work-thumb">
-              <img src="assets/work-faceless.webp" alt="Faceless Video Editing" width="1280"
-                height="720" loading="lazy" decoding="async" data-i18n-attr="alt:work.faceless.alt" />
-              <span class="work-duration" aria-hidden="true">01:18</span>
-              <span class="work-play-dot" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+            <button type="button" class="theater-thumb" role="tab" aria-selected="false" data-project-id="faceless"
+              data-cursor="hover">
+              <span class="thumb-media">
+                <img src="assets/work-faceless.webp" alt="Faceless Video Editing" width="1280" height="720"
+                  loading="lazy" decoding="async" data-i18n-attr="alt:work.faceless.alt" />
+                <span class="thumb-dur thumb-dur--ai">✦ AI · 01:18</span>
               </span>
-              <div class="work-overlay">
-                <h3 class="work-title" data-i18n="work.faceless.title">Faceless Video Editing</h3>
-              </div>
-            </div>
-            <div class="work-body">
-              <ul class="work-tags">
-                <li class="tag-ai">✦ DaVinci Resolve + AI</li>
-                <li data-i18n="work.tag.visualRhythm">Visual Rhythm</li>
-              </ul>
-              <div class="case-study">
-                <p><strong data-i18n="case.brief">Brief:</strong> <span data-i18n="work.faceless.brief">Build a
-                    compelling faceless explainer carried entirely by visuals and rhythm.</span></p>
-                <p><strong data-i18n="case.approach">Approach:</strong> <span
-                    data-i18n="work.faceless.approach">AI-assisted visual assets, custom motion graphics, and tight
-                    audio-visual sync in DaVinci Resolve.</span></p>
-                <p><strong data-i18n="case.outcome">Goal:</strong> <span data-i18n="work.faceless.outcome">High audience
-                    retention with zero on-camera presence needed.</span></p>
-              </div>
-              <button class="btn btn-ghost work-btn" type="button"
-                data-video="https://www.youtube.com/embed/pL4peK2TFtE" data-title="Faceless Video Editing"
-                data-i18n-attr="data-title:work.faceless.buttonTitle">
-                <span data-i18n="work.watchVideo">Watch Video</span>
-              </button>
-            </div>
-          </article>
+              <span class="thumb-label" data-i18n="work.faceless.title">Faceless Video Editing</span>
+            </button>
 
-          <!-- Card 5: 3D Camera Motion (+ AI) -->
-          <article class="work-card" data-reveal>
-            <div class="work-thumb">
-              <img src="assets/work-camera3d.webp" alt="3D Camera Motion Graphics" width="1280"
-                height="720" loading="lazy" decoding="async" data-i18n-attr="alt:work.camera3d.alt" />
-              <span class="work-duration" aria-hidden="true">01:02</span>
-              <span class="work-play-dot" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+            <button type="button" class="theater-thumb" role="tab" aria-selected="false" data-project-id="camera3d"
+              data-cursor="hover">
+              <span class="thumb-media">
+                <img src="assets/work-camera3d.webp" alt="3D Camera Motion Graphics" width="1280" height="720"
+                  loading="lazy" decoding="async" data-i18n-attr="alt:work.camera3d.alt" />
+                <span class="thumb-dur thumb-dur--ai">✦ AI · 01:02</span>
               </span>
-              <div class="work-overlay">
-                <h3 class="work-title" data-i18n="work.camera3d.title">3D Camera Motion</h3>
-              </div>
-            </div>
-            <div class="work-body">
-              <ul class="work-tags">
-                <li class="tag-ai">✦ DaVinci Resolve + AI</li>
-                <li data-i18n="about.skill.motion3d">3D Motion Graphics</li>
-              </ul>
-              <div class="case-study">
-                <p><strong data-i18n="case.brief">Brief:</strong> <span data-i18n="work.camera3d.brief">Visualize
-                    technical data and infrastructure in one continuous 3D camera move.</span></p>
-                <p><strong data-i18n="case.approach">Approach:</strong> <span
-                    data-i18n="work.camera3d.approach">AI-enhanced visual assets combined with Fusion 3D camera rigs,
-                    depth lighting, and clean HUD callouts.</span></p>
-                <p><strong data-i18n="case.outcome">Goal:</strong> <span data-i18n="work.camera3d.outcome">Abstract
-                    technical concepts turned into a clear, memorable visual sequence.</span></p>
-              </div>
-              <button class="btn btn-ghost work-btn" type="button"
-                data-video="https://www.youtube.com/embed/KQ8s-2CwAxE" data-title="3D Camera Motion"
-                data-i18n-attr="data-title:work.camera3d.buttonTitle">
-                <span data-i18n="work.watchVideo">Watch Video</span>
-              </button>
-            </div>
-          </article>
-        </div>
-        </div>
-        <div class="work-carousel-footer">
-          <div class="work-dots" id="workDots" role="tablist" aria-label="Project slides"></div>
-          <span class="work-swipe-hint" id="workSwipeHint" data-i18n="work.swipeHint">Swipe to explore →</span>
+              <span class="thumb-label" data-i18n="work.camera3d.title">3D Camera Motion</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>

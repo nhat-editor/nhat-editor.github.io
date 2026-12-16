@@ -178,6 +178,7 @@ const translations = {
     "work.vault.chip3": "Color Reels",
     "work.vault.cta": "Open Google Drive Archive ↗",
     "work.vault.desc": "Browse the complete Google Drive collection — extra client edits, documentaries, AI workflows, and color tests.",
+    "work.vault.shortcut": "All Projects (Drive) ↗",
     "work.vault.title": "Full Project Archive",
   },
   vi: {
@@ -337,6 +338,7 @@ const translations = {
     "work.vault.chip3": "Mẫu chỉnh màu",
     "work.vault.cta": "Mở kho dự án Google Drive ↗",
     "work.vault.desc": "Xem trọn bộ thư mục Google Drive gồm thêm nhiều dự án khách hàng, phim tài liệu + AI, motion và chỉnh màu.",
+    "work.vault.shortcut": "Tất cả dự án (Drive) ↗",
     "work.vault.title": "Kho dự án đầy đủ",
   },
 };
@@ -399,6 +401,10 @@ function applyLanguage(language, { persist = true } = {}) {
   const menuToggle = $(".nav-toggle");
   if (menuToggle?.getAttribute("aria-expanded") === "true") {
     menuToggle.setAttribute("aria-label", translate("nav.closeMenu"));
+  }
+
+  if (typeof window.syncWorkTheaterLanguage === "function") {
+    window.syncWorkTheaterLanguage();
   }
 
   if (persist) {
@@ -829,78 +835,235 @@ if (floatingContact && "IntersectionObserver" in window) {
   });
 }
 
-/* ---------- Selected Works horizontal carousel ---------- */
-const workTrack = $("#workGrid");
-const workWrap = $("#workCarouselWrap");
-const workPrev = $("#workPrev");
-const workNext = $("#workNext");
-const workCounter = $("#workCounter");
-const workDotsWrap = $("#workDots");
-const workSwipeHint = $("#workSwipeHint");
+/* ---------- Selected Works Cinema Theater Showcase ---------- */
+const theaterStage = $("#theaterStage");
+const theaterThumbs = $$(".theater-thumb", $("#theaterThumbs") || document);
 
-if (workTrack && workTrack.classList.contains("work-carousel")) {
-  const cards = $$(".work-card", workTrack);
-  const total = cards.length;
+if (theaterStage && theaterThumbs.length) {
+  const DRIVE_URL = "https://drive.google.com/drive/folders/14l1jalR6llyBKvd2F3CtHv8CDL-dXqCZ?usp=sharing";
+  const theaterProjects = [
+    {
+      id: "vault",
+      type: "vault",
+      duration: "GOOGLE DRIVE",
+      tags: [{ text: "✦ Full Archive", ai: true }, { key: "work.vault.chip1" }, { key: "work.vault.chip3" }],
+      titleKey: "work.vault.title",
+      descKey: "work.vault.desc",
+      href: DRIVE_URL,
+    },
+    {
+      id: "sfx1",
+      type: "video",
+      img: "assets/work-sfx-motion.webp",
+      video: "https://www.youtube.com/embed/hQsFsCbcP1c",
+      duration: "00:20",
+      tags: [{ text: "DaVinci Resolve" }, { key: "specialty.soundDesign" }],
+      titleKey: "work.sfx1.title",
+      altKey: "work.sfx1.alt",
+      briefKey: "work.sfx1.brief",
+      approachKey: "work.sfx1.approach",
+      outcomeKey: "work.sfx1.outcome",
+    },
+    {
+      id: "anim1",
+      type: "video",
+      img: "assets/work-anim1.webp",
+      video: "https://www.youtube.com/embed/9LsYHDiBpqc",
+      duration: "00:24",
+      tags: [{ text: "DaVinci Resolve" }, { key: "specialty.motionGraphics" }],
+      titleKey: "work.anim1.title",
+      altKey: "work.anim1.alt",
+      briefKey: "work.anim1.brief",
+      approachKey: "work.anim1.approach",
+      outcomeKey: "work.anim1.outcome",
+    },
+    {
+      id: "video6",
+      type: "video",
+      img: "assets/work-talking-head.webp",
+      video: "https://www.youtube.com/embed/xCT3bhYNHpM",
+      duration: "00:20",
+      tags: [{ text: "DaVinci Resolve" }, { key: "specialty.dynamicCaptions" }],
+      titleKey: "work.video6.title",
+      altKey: "work.video6.alt",
+      briefKey: "work.video6.brief",
+      approachKey: "work.video6.approach",
+      outcomeKey: "work.video6.outcome",
+    },
+    {
+      id: "color1",
+      type: "video",
+      img: "assets/work-color-grading.webp",
+      video: "https://www.youtube.com/embed/zfupyAZHkVg",
+      duration: "01:00",
+      tags: [{ text: "DaVinci Resolve" }, { key: "specialty.colorGrading" }],
+      titleKey: "work.color1.title",
+      altKey: "work.color1.alt",
+      briefKey: "work.color1.brief",
+      approachKey: "work.color1.approach",
+      outcomeKey: "work.color1.outcome",
+    },
+    {
+      id: "faceless",
+      type: "video",
+      img: "assets/work-faceless.webp",
+      video: "https://www.youtube.com/embed/pL4peK2TFtE",
+      duration: "01:18",
+      tags: [{ text: "✦ DaVinci Resolve + AI", ai: true }, { key: "work.tag.visualRhythm" }],
+      titleKey: "work.faceless.title",
+      altKey: "work.faceless.alt",
+      briefKey: "work.faceless.brief",
+      approachKey: "work.faceless.approach",
+      outcomeKey: "work.faceless.outcome",
+    },
+    {
+      id: "camera3d",
+      type: "video",
+      img: "assets/work-camera3d.webp",
+      video: "https://www.youtube.com/embed/KQ8s-2CwAxE",
+      duration: "01:02",
+      tags: [{ text: "✦ DaVinci Resolve + AI", ai: true }, { key: "about.skill.motion3d" }],
+      titleKey: "work.camera3d.title",
+      altKey: "work.camera3d.alt",
+      briefKey: "work.camera3d.brief",
+      approachKey: "work.camera3d.approach",
+      outcomeKey: "work.camera3d.outcome",
+    },
+  ];
+
+  const imgEl = $("#theaterImg");
+  const counterEl = $("#workCounter");
+  const durEl = $("#theaterDuration");
+  const tagsEl = $("#theaterTags");
+  const titleEl = $("#theaterTitle");
+  const caseEl = $("#theaterCase");
+  const briefEl = $("#theaterBrief");
+  const approachEl = $("#theaterApproach");
+  const outcomeEl = $("#theaterOutcome");
+  const vaultDescEl = $("#theaterVaultDesc");
+  const playBtn = $("#theaterPlayBtn");
+  const vaultBtn = $("#theaterVaultBtn");
+  const shortcutBtn = $("#theaterDriveShortcut");
+  const prevBtn = $("#workPrev");
+  const nextBtn = $("#workNext");
+
+  let activeIdx = 1; // Default to Video 11 (SFX & UI Motion) so the theater opens on vivid imagery
+  let switchTimer = null;
   const pad2 = (n) => String(n).padStart(2, "0");
 
-  const getStep = () => {
-    if (!cards.length) return 360;
-    const style = window.getComputedStyle(workTrack);
-    const gap = parseFloat(style.columnGap || style.gap) || 24;
-    return cards[0].getBoundingClientRect().width + gap;
-  };
+  const renderTheater = (idx, { animate = true, scrollThumb = false } = {}) => {
+    activeIdx = (idx + theaterProjects.length) % theaterProjects.length;
+    const item = theaterProjects[activeIdx];
 
-  if (workDotsWrap && total) {
-    workDotsWrap.innerHTML = "";
-    cards.forEach((_, idx) => {
-      const dotBtn = document.createElement("button");
-      dotBtn.type = "button";
-      dotBtn.className = "work-dot";
-      dotBtn.setAttribute("role", "tab");
-      dotBtn.setAttribute("aria-label", `${idx + 1} / ${total}`);
-      dotBtn.setAttribute("aria-selected", idx === 0 ? "true" : "false");
-      dotBtn.addEventListener("click", () => {
-        workTrack.scrollTo({ left: idx * getStep(), behavior: reducedMotion.matches ? "auto" : "smooth" });
+    const applyContent = () => {
+      const isVault = item.type === "vault";
+      theaterStage.classList.toggle("is-vault", isVault);
+      if (counterEl) counterEl.textContent = `${pad2(activeIdx + 1)} / ${pad2(theaterProjects.length)}`;
+      if (durEl) durEl.textContent = item.duration;
+      if (titleEl) titleEl.textContent = translate(item.titleKey);
+
+      if (tagsEl) {
+        tagsEl.innerHTML = "";
+        item.tags.forEach((t) => {
+          const li = document.createElement("li");
+          if (t.ai) li.className = "tag-ai";
+          li.textContent = t.key ? translate(t.key) : t.text;
+          tagsEl.append(li);
+        });
+      }
+
+      if (isVault) {
+        if (caseEl) caseEl.hidden = true;
+        if (vaultDescEl) {
+          vaultDescEl.hidden = false;
+          vaultDescEl.textContent = translate(item.descKey);
+        }
+        if (playBtn) playBtn.hidden = true;
+        if (vaultBtn) vaultBtn.hidden = false;
+        if (shortcutBtn) shortcutBtn.hidden = true;
+      } else {
+        if (imgEl) {
+          imgEl.src = item.img;
+          imgEl.alt = translate(item.altKey);
+        }
+        if (caseEl) caseEl.hidden = false;
+        if (briefEl) briefEl.textContent = translate(item.briefKey);
+        if (approachEl) approachEl.textContent = translate(item.approachKey);
+        if (outcomeEl) outcomeEl.textContent = translate(item.outcomeKey);
+        if (vaultDescEl) vaultDescEl.hidden = true;
+        if (playBtn) {
+          playBtn.hidden = false;
+          playBtn.dataset.video = item.video;
+          playBtn.dataset.title = translate(item.titleKey);
+        }
+        if (vaultBtn) vaultBtn.hidden = true;
+        if (shortcutBtn) shortcutBtn.hidden = false;
+      }
+
+      theaterThumbs.forEach((btn, i) => {
+        const selected = i === activeIdx;
+        btn.setAttribute("aria-selected", String(selected));
+        if (selected && scrollThumb && typeof btn.scrollIntoView === "function") {
+          btn.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "nearest", inline: "center" });
+        }
       });
-      workDotsWrap.append(dotBtn);
-    });
-  }
+    };
 
-  const dots = $$(".work-dot", workDotsWrap || document);
-  let carouselRaf = null;
-
-  const updateCarouselUI = () => {
-    carouselRaf = null;
-    const step = getStep();
-    const maxScroll = Math.max(0, workTrack.scrollWidth - workTrack.clientWidth);
-    const left = workTrack.scrollLeft;
-    const activeIndex = Math.min(total - 1, Math.max(0, Math.round(left / step)));
-
-    if (workCounter) workCounter.textContent = `${pad2(activeIndex + 1)} / ${pad2(total)}`;
-    if (workPrev) workPrev.disabled = left <= 4;
-    if (workNext) workNext.disabled = left >= maxScroll - 4;
-    if (workWrap) workWrap.classList.toggle("is-end", left >= maxScroll - 8);
-    if (workSwipeHint && left > 24) workSwipeHint.classList.add("is-faded");
-
-    dots.forEach((d, i) => d.setAttribute("aria-selected", i === activeIndex ? "true" : "false"));
+    if (!animate || reducedMotion.matches) {
+      applyContent();
+      return;
+    }
+    if (switchTimer) window.clearTimeout(switchTimer);
+    theaterStage.classList.add("is-switching");
+    switchTimer = window.setTimeout(() => {
+      applyContent();
+      theaterStage.classList.remove("is-switching");
+      switchTimer = null;
+    }, 170);
   };
 
-  workTrack.addEventListener("scroll", () => {
-    if (carouselRaf === null) carouselRaf = window.requestAnimationFrame(updateCarouselUI);
-  }, { passive: true });
+  window.syncWorkTheaterLanguage = () => renderTheater(activeIdx, { animate: false });
 
-  window.addEventListener("resize", () => {
-    if (carouselRaf === null) carouselRaf = window.requestAnimationFrame(updateCarouselUI);
-  }, { passive: true });
-
-  workPrev?.addEventListener("click", () => {
-    workTrack.scrollBy({ left: -getStep(), behavior: reducedMotion.matches ? "auto" : "smooth" });
+  theaterThumbs.forEach((btn, i) => {
+    btn.addEventListener("click", () => renderTheater(i, { animate: true, scrollThumb: true }));
   });
-  workNext?.addEventListener("click", () => {
-    workTrack.scrollBy({ left: getStep(), behavior: reducedMotion.matches ? "auto" : "smooth" });
+  prevBtn?.addEventListener("click", () => renderTheater(activeIdx - 1, { animate: true, scrollThumb: true }));
+  nextBtn?.addEventListener("click", () => renderTheater(activeIdx + 1, { animate: true, scrollThumb: true }));
+
+  playBtn?.addEventListener("click", () => {
+    if (playBtn.dataset.video) openModal(playBtn.dataset.video, playBtn.dataset.title, playBtn);
   });
 
-  updateCarouselUI();
+  // Clicking empty right-side backdrop opens the active video
+  theaterStage.addEventListener("click", (event) => {
+    if (event.target.closest("button, a")) return;
+    const current = theaterProjects[activeIdx];
+    if (current?.type === "video") {
+      openModal(current.video, translate(current.titleKey), playBtn);
+    }
+  });
+
+  // Touch swipe on the large theater stage for mobile
+  let touchStartX = 0;
+  let touchStartY = 0;
+  theaterStage.addEventListener("touchstart", (event) => {
+    touchStartX = event.changedTouches[0].clientX;
+    touchStartY = event.changedTouches[0].clientY;
+  }, { passive: true });
+  theaterStage.addEventListener("touchend", (event) => {
+    const dx = event.changedTouches[0].clientX - touchStartX;
+    const dy = event.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      renderTheater(activeIdx + (dx < 0 ? 1 : -1), { animate: true, scrollThumb: true });
+    }
+  }, { passive: true });
+
+  // Track Drive shortcut clicks
+  [vaultBtn, shortcutBtn].filter(Boolean).forEach((link) => {
+    link.addEventListener("click", () => trackEvent("contact_click", { label: "Google Drive Archive" }));
+  });
+
+  renderTheater(activeIdx, { animate: false });
 }
 
 /* ---------- Touch/Mobile scroll-active hover mirror (smooth IntersectionObserver) ---------- */

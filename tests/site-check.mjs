@@ -129,9 +129,9 @@ test("both language dictionaries cover every markup key", () => {
   assert.match(script, /const LANGUAGE_STORAGE_KEY = "portfolio-language";/);
 });
 
-test("six video work cards use local poster assets without placeholder media and include the archive vault card", () => {
-  assert.equal((html.match(/class="work-card"/g) ?? []).length, 6);
-  assert.match(html, /class="work-card work-card--vault"[^>]+drive\.google\.com\/drive\/folders\/14l1jalR6llyBKvd2F3CtHv8CDL-dXqCZ/);
+test("theater showcase ships all 6 video posters, 7 selectable thumbs, and the Drive archive link", () => {
+  assert.equal((html.match(/class="theater-thumb(?:\s+[^"]+)?"/g) ?? []).length, 7);
+  assert.match(html, /drive\.google\.com\/drive\/folders\/14l1jalR6llyBKvd2F3CtHv8CDL-dXqCZ/);
   assert.doesNotMatch(html, /picsum\.photos|BigBuckBunny|aqz-KE-bpKQ|img\.youtube\.com/);
   for (const poster of ["assets/work-sfx-motion.webp", "assets/work-anim1.webp", "assets/work-talking-head.webp", "assets/work-color-grading.webp", "assets/work-faceless.webp", "assets/work-camera3d.webp"]) {
     assert.equal(existsSync(poster), true, `${poster} should exist`);
@@ -140,8 +140,8 @@ test("six video work cards use local poster assets without placeholder media and
 });
 
 test("concept copy avoids fabricated proof and sets a clear goal", () => {
-  assert.equal((html.match(/class="case-study"/g) ?? []).length, 6);
-  assert.equal((html.match(/Goal:/g) ?? []).length, 6);
+  assert.match(html, /class="theater-case"/);
+  assert.match(html, /Goal:/);
   assert.doesNotMatch(html, /Happy Clients|Videos Delivered|150\+|40\+/);
 });
 
