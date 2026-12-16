@@ -104,13 +104,18 @@ const translations = {
     "nav.work": "Work",
     "preloader.label": "Loading portfolio",
     "process.brief.body": "We align on your audience, goals, references, deliverables, and what a great cut looks like.",
+    "process.brief.output": "Brief & Refs",
     "process.brief.title": "Brief & Direction",
     "process.delivery.body": "Feedback stays organized, revisions stay focused, and final files arrive in the exact formats you need.",
+    "process.delivery.output": "4K Master",
     "process.delivery.title": "Review & Delivery",
     "process.finish.body": "Captions, motion graphics, sound design, and color grading bring everything together into a cohesive finish.",
+    "process.finish.output": "✦ AI & Grade",
     "process.finish.title": "Motion, Sound & Color",
-    "process.kicker": "03 — Process",
+    "process.kicker": "03 — Process · Fusion Node Workflow",
+    "process.outputLabel": "Output",
     "process.structure.body": "I shape the narrative and pacing first, so every visual decision rests on a strong foundation.",
+    "process.structure.output": "Rough Cut",
     "process.structure.title": "Structure & Rough Cut",
     "process.title": "A clear workflow from brief to delivery",
     "showreel.iframeTitle": "Nguyen Quang Nhat — video editing showreel",
@@ -247,13 +252,18 @@ const translations = {
     "nav.work": "Dự án",
     "preloader.label": "Đang tải portfolio",
     "process.brief.body": "Thống nhất rõ về khán giả mục tiêu, phong cách tham khảo, định dạng đầu ra và tiêu chí hoàn thiện.",
+    "process.brief.output": "Brief & Refs",
     "process.brief.title": "Đề bài & Định hướng",
     "process.delivery.body": "Ghi nhận góp ý rõ ràng, chỉnh sửa đúng trọng tâm và bàn giao file đúng chuẩn từng nền tảng.",
+    "process.delivery.output": "4K Master",
     "process.delivery.title": "Duyệt & Bàn giao",
     "process.finish.body": "Hoàn thiện bằng phụ đề động, đồ họa, thiết kế âm thanh và chỉnh màu để tổng thể video liền mạch và sắc nét.",
+    "process.finish.output": "✦ AI & Grade",
     "process.finish.title": "Chuyển động, Âm thanh & Màu sắc",
-    "process.kicker": "03 — Quy trình",
+    "process.kicker": "03 — Quy trình · Fusion Node Workflow",
+    "process.outputLabel": "Đầu ra",
     "process.structure.body": "Tôi xử lý mạch truyện và nhịp dựng trước tiên, để mọi yếu tố hình ảnh phía sau đều có điểm tựa vững chắc.",
+    "process.structure.output": "Rough Cut",
     "process.structure.title": "Cấu trúc & Bản dựng thô",
     "process.title": "Quy trình gọn gàng từ ý tưởng đến bản dựng cuối",
     "showreel.iframeTitle": "Showreel dựng phim của Nguyen Quang Nhat",
@@ -486,17 +496,44 @@ if (dot && ring && hoverCapable.matches && !reducedMotion.matches) {
     ring.classList.remove("is-visible");
   });
 
+  const setCursorMode = (scale, { hover = false, label = "", vault = false } = {}) => {
+    targetScale = scale;
+    ring.classList.toggle("hover", hover);
+    ring.classList.toggle("is-labeled", Boolean(label));
+    ring.classList.toggle("is-vault", vault);
+    if (label) ring.dataset.label = label;
+    else ring.removeAttribute("data-label");
+    scheduleRing();
+  };
+
   $$("a, button, [data-cursor='hover'], [data-cursor='play']").forEach((element) => {
     element.addEventListener("mouseenter", () => {
-      ring.classList.add("hover");
-      targetScale = 1.65;
-      scheduleRing();
+      if (element.classList.contains("work-card--vault")) {
+        setCursorMode(2.05, { label: "OPEN ↗", vault: true });
+      } else if (element.dataset.cursor === "play") {
+        setCursorMode(2.05, { label: "PLAY" });
+      } else {
+        setCursorMode(1.65, { hover: true });
+      }
     });
-    element.addEventListener("mouseleave", () => {
-      ring.classList.remove("hover");
-      targetScale = 1;
-      scheduleRing();
-    });
+    element.addEventListener("mouseleave", () => setCursorMode(1));
+  });
+
+  $$(".work-card:not(.work-card--vault)").forEach((card) => {
+    card.addEventListener("mouseenter", () => setCursorMode(2.05, { label: "PLAY" }));
+    card.addEventListener("mouseleave", () => setCursorMode(1));
+  });
+
+  /* Smooth GPU spotlight glow on interactive cards */
+  $$(".work-card, .service-card.fusion-node, .expectations-grid article").forEach((card) => {
+    let rect = null;
+    card.addEventListener("mouseenter", () => { rect = card.getBoundingClientRect(); }, { passive: true });
+    card.addEventListener("mousemove", (event) => {
+      if (!rect) rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+    }, { passive: true });
+    card.addEventListener("mouseleave", () => { rect = null; }, { passive: true });
   });
 
   $$(".magnetic").forEach((button) => {
@@ -735,13 +772,17 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-/* ---------- Progressive reveal ---------- */
+/* ---------- Progressive reveal (GPU-safe with clearProps so hover transforms stay crisp) ---------- */
 if (!reducedMotion.matches && typeof gsap !== "undefined") {
   if (typeof ScrollTrigger !== "undefined") gsap.registerPlugin(ScrollTrigger);
   $$("[data-reveal]").forEach((element) => {
     gsap.from(element, {
-      y: 40, opacity: 0, duration: 1, ease: "power3.out",
-      scrollTrigger: { trigger: element, start: "top 90%", once: true },
+      y: 32,
+      opacity: 0,
+      duration: 0.85,
+      ease: "power3.out",
+      clearProps: "transform",
+      scrollTrigger: { trigger: element, start: "top 92%", once: true },
     });
   });
 }
