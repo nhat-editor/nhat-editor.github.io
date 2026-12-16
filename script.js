@@ -806,3 +806,15 @@ if (floatingContact && "IntersectionObserver" in window) {
     observer.observe(section);
   });
 }
+
+/* ---------- Touch/Mobile scroll-active hover mirror (smooth IntersectionObserver) ---------- */
+if (!hoverCapable.matches && !reducedMotion.matches && "IntersectionObserver" in window) {
+  const scrollTargets = $$(".section-title, .contact-title, .work-card, .service-card.fusion-node, .expectations-grid article");
+  const activeObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle("is-active-view", entry.isIntersecting);
+    });
+  }, { rootMargin: "-18% 0px -22% 0px", threshold: 0.15 });
+
+  scrollTargets.forEach((el) => activeObserver.observe(el));
+}
