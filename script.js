@@ -156,6 +156,13 @@ const translations = {
     "work.tag.verticalEditing": "Vertical Editing",
     "work.tag.visualRhythm": "Visual Rhythm",
     "work.title": "Selected Works",
+    "work.vault.badge": "✦ Full Archive · Drive",
+    "work.vault.chip1": "Documentary + AI",
+    "work.vault.chip2": "Motion Tests",
+    "work.vault.chip3": "Color Reels",
+    "work.vault.cta": "Open Google Drive Archive ↗",
+    "work.vault.desc": "Browse the complete Google Drive collection — extra client edits, documentaries, AI workflows, and color tests.",
+    "work.vault.title": "Full Project Archive",
   },
   vi: {
 
@@ -292,6 +299,13 @@ const translations = {
     "work.tag.verticalEditing": "Dựng video dọc",
     "work.tag.visualRhythm": "Nhịp điệu hình ảnh",
     "work.title": "Dự án tiêu biểu",
+    "work.vault.badge": "✦ Kho dự án · Drive",
+    "work.vault.chip1": "Phim tài liệu + AI",
+    "work.vault.chip2": "Bản thử Motion",
+    "work.vault.chip3": "Mẫu chỉnh màu",
+    "work.vault.cta": "Mở kho dự án Google Drive ↗",
+    "work.vault.desc": "Xem trọn bộ thư mục Google Drive gồm thêm nhiều dự án khách hàng, phim tài liệu + AI, motion và chỉnh màu.",
+    "work.vault.title": "Kho dự án đầy đủ",
   },
 };
 
@@ -732,8 +746,8 @@ if (!reducedMotion.matches && typeof gsap !== "undefined") {
   });
 }
 
-$$('a[href^="mailto:"], .contact-mail, .socials a[target="_blank"]').forEach((link) => {
-  link.addEventListener("click", () => trackEvent("contact_click", { label: link.textContent.trim() }));
+$$('a[href^="mailto:"], .contact-mail, .socials a[target="_blank"], .work-card--vault').forEach((link) => {
+  link.addEventListener("click", () => trackEvent("contact_click", { label: link.classList.contains("work-card--vault") ? "Google Drive Archive" : link.textContent.trim() }));
 });
 
 /* ---------- Hide floating contact near contact/footer ---------- */

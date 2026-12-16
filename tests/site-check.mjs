@@ -4,11 +4,13 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 
-const conceptSlugs = [
-  "finance-explainer",
-  "saas-launch",
-  "property-story",
-  "social-campaign",
+const workPosters = [
+  "assets/showreel-poster.webp",
+  "assets/work-anim1.webp",
+  "assets/work-talking-head.webp",
+  "assets/work-color-grading.webp",
+  "assets/work-faceless.webp",
+  "assets/work-camera3d.webp",
 ];
 
 const html = readFileSync("index.html", "utf8");
@@ -16,22 +18,13 @@ const normalizedHtml = html.replace(/\s+/g, " ");
 const script = readFileSync("script.js", "utf8");
 const stylesheet = readFileSync("style.css", "utf8");
 
-test("each concept project ships a local poster and a compact 3–5 second preview", () => {
-  for (const slug of conceptSlugs) {
-    const poster = `assets/concepts/${slug}.svg`;
-    const preview = `assets/concepts/${slug}-preview.webm`;
-
-    assert.ok(statSync(poster).size > 1_000, `${poster} should contain original artwork`);
-    assert.ok(statSync(preview).size > 5_000, `${preview} should contain encoded motion`);
-
-    const duration = Number(execFileSync("ffprobe", [
-      "-v", "error",
-      "-show_entries", "format=duration",
-      "-of", "default=noprint_wrappers=1:nokey=1",
-      preview,
-    ], { encoding: "utf8" }).trim());
-
-    assert.ok(duration >= 3 && duration <= 5, `${preview} duration was ${duration}`);
+test("each work project and showreel ships a compact local WebP poster", () => {
+  for (const poster of workPosters) {
+    assert.equal(existsSync(poster), true, `${poster} should exist`);
+    const bytes = readFileSync(poster);
+    assert.equal(bytes.toString("ascii", 0, 4), "RIFF", `${poster} should be RIFF`);
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP", `${poster} should be WEBP`);
+    assert.ok(statSync(poster).size > 5_000 && statSync(poster).size <= 250_000, `${poster} should be compact`);
   }
 });
 
@@ -134,8 +127,9 @@ test("both language dictionaries cover every markup key", () => {
   assert.match(script, /const LANGUAGE_STORAGE_KEY = "portfolio-language";/);
 });
 
-test("five work cards use local poster assets without placeholder media", () => {
+test("five work cards use local poster assets without placeholder media and include the archive vault card", () => {
   assert.equal((html.match(/class="work-card"/g) ?? []).length, 5);
+  assert.match(html, /class="work-card work-card--vault"[^>]+drive\.google\.com\/drive\/folders\/14l1jalR6llyBKvd2F3CtHv8CDL-dXqCZ/);
   assert.doesNotMatch(html, /picsum\.photos|BigBuckBunny|aqz-KE-bpKQ|img\.youtube\.com/);
   for (const poster of ["assets/work-anim1.webp", "assets/work-talking-head.webp", "assets/work-color-grading.webp", "assets/work-faceless.webp", "assets/work-camera3d.webp"]) {
     assert.equal(existsSync(poster), true, `${poster} should exist`);
