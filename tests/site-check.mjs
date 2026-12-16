@@ -37,7 +37,7 @@ test("the social preview is a local 1200×630 branded asset", () => {
 });
 
 test("selected work follows the hero showreel and precedes the biography", () => {
-  const showreel = html.indexOf('class="hero-reel-card"');
+  const showreel = html.indexOf('class="hero-reel-card');
   const work = html.indexOf('id="work"');
   const about = html.indexOf('id="about"');
   assert.ok(showreel > -1 && showreel < work && work < about);
@@ -79,8 +79,9 @@ test("translation markup preserves English as the complete baseline", () => {
     "nav.process": "Process",
     "nav.why": "Why Me",
     "nav.contact": "Contact",
-    "hero.kicker": "Available worldwide",
-    "hero.title": "Visual Stories That Keep Viewers Watching.",
+    "hero.kicker": "Available worldwide · DaVinci Resolve + AI",
+    "hero.title.prefix": "Visual Stories That",
+    "hero.title.accent": "Keep Viewers Watching.",
     "hero.watch": "Watch Showreel",
     "hero.start": "Start a Project",
     "work.title": "Selected Works",
@@ -93,7 +94,7 @@ test("translation markup preserves English as the complete baseline", () => {
   };
 
   for (const [key, copy] of Object.entries(essentialText)) {
-    assert.match(normalizedHtml, new RegExp(`data-i18n="${key}"[^>]*>${copy.replace(/[.*+?^${}()|[\\]\\]/g, "\\$&")}`));
+    assert.match(normalizedHtml, new RegExp(`data-i18n="${key}"[^>]*>${copy.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
   }
 
   for (const mapping of ["aria-label:", "alt:", "title:", "data-title:"]) {
@@ -150,7 +151,7 @@ test("social proof is framed as service expectations rather than testimonials", 
 });
 
 test("heavy video media is deferred until visitor interaction", () => {
-  assert.match(html, /class="hero-reel-card"[^>]+data-video="https:\/\/www\.youtube\.com\/embed\/BeYzqS5ig2o"/);
+  assert.match(html, /class="hero-reel-card[^"]*"[^>]+data-video="https:\/\/www\.youtube\.com\/embed\/BeYzqS5ig2o"/);
   assert.doesNotMatch(html, /<iframe[^>]+src=/);
   assert.equal((normalizedHtml.match(/<video class="work-preview" muted loop playsinline preload="none"/g) ?? []).length, 0);
   assert.equal((html.match(/<source data-src="assets\/concepts\/.+-preview\.webm"/g) ?? []).length, 0);
