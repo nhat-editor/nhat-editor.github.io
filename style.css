@@ -1532,15 +1532,15 @@ button {
 .services-grid.fusion-nodes {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2.1rem;
+  gap: 1.5rem;
   position: relative;
 }
 
 .service-card.fusion-node {
   position: relative;
-  overflow: visible;
+  overflow: hidden;
   border-radius: 20px;
-  padding: 1.85rem 1.65rem 1.6rem;
+  padding: 1.95rem 1.65rem 1.6rem;
   min-height: 360px;
   display: flex;
   flex-direction: column;
@@ -1550,90 +1550,49 @@ button {
     linear-gradient(165deg, rgba(13, 23, 19, 0.86), rgba(6, 11, 9, 0.95));
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(34, 199, 154, 0.28);
+  border: 1px solid rgba(34, 199, 154, 0.24);
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
   transition: transform .4s var(--ease), border-color .35s var(--ease), box-shadow .4s var(--ease);
 }
 
-/* Dây nối node kiểu DaVinci Fusion */
+/* Dải sáng đỉnh thẻ — Phương án C (tối giản kiểu Linear / Apple, 0 lỗi lệch) */
 .service-card.fusion-node::after {
   content: "";
   position: absolute;
-  top: 50%;
-  right: -2.1rem;
-  width: 2.1rem;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent), #38bdf8);
-  opacity: .75;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  opacity: .72;
   pointer-events: none;
   z-index: 2;
-  transition: opacity .35s var(--ease);
+  transition: opacity .35s var(--ease), filter .35s var(--ease);
 }
 
 .fusion-node--2::after {
-  background: linear-gradient(90deg, #38bdf8, var(--accent-ai));
+  background: linear-gradient(90deg, #0ea5e9, #7dd3fc);
 }
 
 .fusion-node--3::after {
-  background: linear-gradient(90deg, var(--accent-ai), var(--accent-gold));
+  background: linear-gradient(90deg, #6366f1, var(--accent-ai-soft));
 }
 
-.service-card.fusion-node:last-child::after {
-  display: none;
-}
-
-.node-port {
-  position: absolute;
-  top: calc(50% - 6px);
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #08110d;
-  border: 2px solid var(--accent);
-  box-shadow: 0 0 10px rgba(34, 199, 154, 0.55);
-  z-index: 6;
-  pointer-events: none;
-  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
-}
-
-.node-port--out {
-  right: -6px;
-}
-
-.node-port--in {
-  left: -6px;
-}
-
-.fusion-node--2 .node-port {
-  border-color: #38bdf8;
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
-}
-
-.fusion-node--3 .node-port {
-  border-color: var(--accent-ai);
-  box-shadow: 0 0 10px rgba(124, 107, 255, 0.55);
-}
-
-.fusion-node--4 .node-port {
-  border-color: var(--accent-gold);
-  box-shadow: 0 0 10px rgba(229, 184, 105, 0.55);
+.fusion-node--4::after {
+  background: linear-gradient(90deg, #d99b43, var(--accent-gold));
 }
 
 .service-card.fusion-node:hover,
 .service-card.fusion-node.is-active-view {
   transform: translate3d(0, -6px, 0);
-  border-color: rgba(143, 227, 176, 0.6);
+  border-color: rgba(143, 227, 176, 0.58);
   box-shadow: 0 26px 56px rgba(0, 0, 0, 0.58), 0 0 32px rgba(34, 199, 154, 0.18);
-}
-
-.service-card.fusion-node:hover .node-port,
-.service-card.fusion-node.is-active-view .node-port {
-  transform: scale(1.25);
 }
 
 .service-card.fusion-node:hover::after,
 .service-card.fusion-node.is-active-view::after {
   opacity: 1;
+  filter: brightness(1.15);
 }
 
 /* Node 02 — Electric Cyan / Sky Teal */
@@ -1898,11 +1857,6 @@ button {
   .services-grid.fusion-nodes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
-  }
-
-  .service-card.fusion-node::after,
-  .node-port {
-    display: none;
   }
 
   .service-card.fusion-node {
