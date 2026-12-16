@@ -136,8 +136,17 @@ const translations = {
     "specialty.talkingHead": "Talking Head",
     "work.intro": "A look at how I handle pacing, motion design, and storytelling across different video formats.",
     "work.kicker": "01 — Portfolio",
+    "work.nextLabel": "Next project",
+    "work.prevLabel": "Previous project",
     "work.previewAction": "View Motion Preview",
     "work.previewHint": "Hover to preview",
+    "work.sfx1.alt": "SFX & UI Motion Graphics",
+    "work.sfx1.approach": "Halftone UI animation, frame-accurate SFX hits, and tight audio-visual rhythm.",
+    "work.sfx1.brief": "Pair crisp UI motion graphics with tactile sound effects built in DaVinci Resolve.",
+    "work.sfx1.buttonTitle": "SFX & UI Motion Graphics",
+    "work.sfx1.outcome": "Every visual move feels snappy, tactile, and immediately engaging.",
+    "work.sfx1.title": "SFX & UI Motion Graphics",
+    "work.swipeHint": "Swipe to explore →",
     "work.camera3d.alt": "3D Camera Motion Graphics",
     "work.camera3d.approach": "AI-enhanced visual assets combined with Fusion 3D camera rigs, depth lighting, and clean HUD callouts.",
     "work.camera3d.brief": "Visualize technical data and infrastructure in one continuous 3D camera move.",
@@ -286,8 +295,17 @@ const translations = {
     "specialty.talkingHead": "Talking Head",
     "work.intro": "Một vài dự án thể hiện cách tôi xử lý nhịp dựng, đồ họa chuyển động và kể chuyện qua nhiều thể loại video.",
     "work.kicker": "01 — Sản phẩm thực tế",
+    "work.nextLabel": "Dự án tiếp theo",
+    "work.prevLabel": "Dự án trước",
     "work.previewAction": "Xem bản xem trước",
     "work.previewHint": "Rê chuột để xem trước",
+    "work.sfx1.alt": "SFX & Đồ họa chuyển động UI",
+    "work.sfx1.approach": "Chuyển động UI phong cách halftone, điểm nhấn SFX khớp từng khung hình và nhịp dựng gọn.",
+    "work.sfx1.brief": "Kết hợp đồ họa giao diện sắc nét với thiết kế âm thanh (SFX) đồng bộ trên DaVinci Resolve.",
+    "work.sfx1.buttonTitle": "SFX & Đồ họa chuyển động UI",
+    "work.sfx1.outcome": "Mỗi chuyển động đều có lực, sắc nét và thu hút ngay từ giây đầu tiên.",
+    "work.sfx1.title": "SFX & Đồ họa chuyển động UI",
+    "work.swipeHint": "Vuốt ngang để xem thêm →",
     "work.camera3d.alt": "Đồ họa Camera 3D",
     "work.camera3d.approach": "Kết hợp tài nguyên hình ảnh AI với chuyển động camera 3D trên Fusion, ánh sáng chiều sâu và thông số HUD tinh gọn.",
     "work.camera3d.brief": "Trực quan hóa dữ liệu và hạ tầng kỹ thuật bằng một cú máy camera 3D liền mạch.",
@@ -809,6 +827,80 @@ if (floatingContact && "IntersectionObserver" in window) {
     contactVisibility.set(section, false);
     observer.observe(section);
   });
+}
+
+/* ---------- Selected Works horizontal carousel ---------- */
+const workTrack = $("#workGrid");
+const workWrap = $("#workCarouselWrap");
+const workPrev = $("#workPrev");
+const workNext = $("#workNext");
+const workCounter = $("#workCounter");
+const workDotsWrap = $("#workDots");
+const workSwipeHint = $("#workSwipeHint");
+
+if (workTrack && workTrack.classList.contains("work-carousel")) {
+  const cards = $$(".work-card", workTrack);
+  const total = cards.length;
+  const pad2 = (n) => String(n).padStart(2, "0");
+
+  const getStep = () => {
+    if (!cards.length) return 360;
+    const style = window.getComputedStyle(workTrack);
+    const gap = parseFloat(style.columnGap || style.gap) || 24;
+    return cards[0].getBoundingClientRect().width + gap;
+  };
+
+  if (workDotsWrap && total) {
+    workDotsWrap.innerHTML = "";
+    cards.forEach((_, idx) => {
+      const dotBtn = document.createElement("button");
+      dotBtn.type = "button";
+      dotBtn.className = "work-dot";
+      dotBtn.setAttribute("role", "tab");
+      dotBtn.setAttribute("aria-label", `${idx + 1} / ${total}`);
+      dotBtn.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+      dotBtn.addEventListener("click", () => {
+        workTrack.scrollTo({ left: idx * getStep(), behavior: reducedMotion.matches ? "auto" : "smooth" });
+      });
+      workDotsWrap.append(dotBtn);
+    });
+  }
+
+  const dots = $$(".work-dot", workDotsWrap || document);
+  let carouselRaf = null;
+
+  const updateCarouselUI = () => {
+    carouselRaf = null;
+    const step = getStep();
+    const maxScroll = Math.max(0, workTrack.scrollWidth - workTrack.clientWidth);
+    const left = workTrack.scrollLeft;
+    const activeIndex = Math.min(total - 1, Math.max(0, Math.round(left / step)));
+
+    if (workCounter) workCounter.textContent = `${pad2(activeIndex + 1)} / ${pad2(total)}`;
+    if (workPrev) workPrev.disabled = left <= 4;
+    if (workNext) workNext.disabled = left >= maxScroll - 4;
+    if (workWrap) workWrap.classList.toggle("is-end", left >= maxScroll - 8);
+    if (workSwipeHint && left > 24) workSwipeHint.classList.add("is-faded");
+
+    dots.forEach((d, i) => d.setAttribute("aria-selected", i === activeIndex ? "true" : "false"));
+  };
+
+  workTrack.addEventListener("scroll", () => {
+    if (carouselRaf === null) carouselRaf = window.requestAnimationFrame(updateCarouselUI);
+  }, { passive: true });
+
+  window.addEventListener("resize", () => {
+    if (carouselRaf === null) carouselRaf = window.requestAnimationFrame(updateCarouselUI);
+  }, { passive: true });
+
+  workPrev?.addEventListener("click", () => {
+    workTrack.scrollBy({ left: -getStep(), behavior: reducedMotion.matches ? "auto" : "smooth" });
+  });
+  workNext?.addEventListener("click", () => {
+    workTrack.scrollBy({ left: getStep(), behavior: reducedMotion.matches ? "auto" : "smooth" });
+  });
+
+  updateCarouselUI();
 }
 
 /* ---------- Touch/Mobile scroll-active hover mirror (smooth IntersectionObserver) ---------- */

@@ -1076,10 +1076,158 @@ button {
   z-index: 10;
 }
 
-.work-grid {
+.work-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.work-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.work-counter {
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.work-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.work-arrow {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.65rem;
+  place-items: center;
+  border: 1px solid rgba(34, 199, 154, 0.3);
+  background: rgba(10, 18, 14, 0.72);
+  color: var(--ink);
+  transition: transform .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease), color .3s var(--ease), opacity .3s var(--ease);
+}
+
+.work-arrow:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #041008;
+  box-shadow: 0 0 22px var(--accent-glow);
+}
+
+.work-arrow:disabled {
+  opacity: .32;
+  cursor: not-allowed;
+}
+
+.work-carousel-wrap {
+  position: relative;
+}
+
+/* Mép phải có lớp bóng nhẹ báo hiệu còn thẻ phía sau khi chưa kéo hết */
+.work-carousel-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 12px;
+  width: clamp(32px, 5vw, 72px);
+  background: linear-gradient(90deg, transparent, rgba(5, 8, 6, 0.85));
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity .35s var(--ease);
+}
+
+.work-carousel-wrap.is-end::after {
+  opacity: 0;
+}
+
+.work-grid.work-carousel {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding: .5rem .25rem 1.25rem;
+  margin: -.5rem -.25rem 0;
+  scrollbar-width: none;
+}
+
+.work-grid.work-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.work-grid.work-carousel > .work-card {
+  /* Desktop: hiển thị 3 thẻ trọn vẹn + lộ cạnh thẻ thứ 4 (peek) để biết còn video kế tiếp */
+  flex: 0 0 calc((100% - 3rem) / 3.12);
+  scroll-snap-align: start;
+}
+
+.work-carousel-footer {
+  margin-top: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.work-dots {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.work-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(154, 179, 167, 0.3);
+  transition: width .35s var(--ease), background .35s var(--ease), box-shadow .35s var(--ease);
+}
+
+.work-dot[aria-selected="true"] {
+  width: 28px;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.work-swipe-hint {
+  font-size: .82rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: var(--accent-light);
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  animation: swipeNudge 2.4s ease-in-out infinite;
+  transition: opacity .4s var(--ease);
+}
+
+.work-swipe-hint.is-faded {
+  opacity: .45;
+  animation: none;
+}
+
+@keyframes swipeNudge {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(6px, 0, 0);
+  }
 }
 
 .work-card {
@@ -1385,8 +1533,9 @@ button {
 }
 
 @media (max-width: 1120px) {
-  .work-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .work-grid.work-carousel > .work-card {
+    /* Tablet: 2 thẻ + lộ cạnh thẻ kế tiếp */
+    flex: 0 0 calc((100% - 1.5rem) / 2.15);
   }
 }
 
@@ -1402,8 +1551,19 @@ button {
     background: rgba(10, 16, 13, 0.85);
   }
 
-  .work-grid {
-    grid-template-columns: 1fr;
+  .work-grid.work-carousel {
+    gap: 1rem;
+    padding-right: 1.25rem;
+  }
+
+  .work-grid.work-carousel > .work-card {
+    /* Mobile: 82vw để luôn lộ rõ ~18% thẻ kế tiếp bên phải -> khách biết ngay có video tiếp theo */
+    flex: 0 0 82vw;
+  }
+
+  .work-arrow {
+    width: 42px;
+    height: 42px;
   }
 
   .work-card:nth-child(3n) {
@@ -2378,8 +2538,19 @@ button {
     background: rgba(10, 16, 13, 0.85);
   }
 
-  .work-grid {
-    grid-template-columns: 1fr;
+  .work-grid.work-carousel {
+    gap: 1rem;
+    padding-right: 1.25rem;
+  }
+
+  .work-grid.work-carousel > .work-card {
+    /* Mobile: 82vw để luôn lộ rõ ~18% thẻ kế tiếp bên phải -> khách biết ngay có video tiếp theo */
+    flex: 0 0 82vw;
+  }
+
+  .work-arrow {
+    width: 42px;
+    height: 42px;
   }
 
   .preview-hint {
