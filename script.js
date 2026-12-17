@@ -185,14 +185,23 @@ const translations = {
     "work.tag.verticalEditing": "Vertical Editing",
     "work.tag.visualRhythm": "Visual Rhythm",
     "work.title": "Selected Works",
+    "work.vault.alt": "Nguyen Quang Nhat Google Drive Project Archive",
     "work.vault.badge": "✦ Full Archive · Drive",
     "work.vault.chip1": "Documentary + AI",
     "work.vault.chip2": "Motion Tests",
     "work.vault.chip3": "Color Reels",
-    "work.vault.cta": "Open Google Drive Archive ↗",
+    "work.vault.cta": "Open Drive Archive ↗",
     "work.vault.desc": "Browse the complete Google Drive collection — extra client edits, documentaries, AI workflows, and color tests.",
     "work.vault.shortcut": "All Projects (Drive) ↗",
+    "work.vault.shortcutShort": "Drive Archive ↗",
     "work.vault.title": "Full Project Archive",
+    "work.thumb.vault": "Drive Archive",
+    "work.thumb.sfx1": "SFX & UI",
+    "work.thumb.anim1": "Motion 2D",
+    "work.thumb.video6": "Talking Head",
+    "work.thumb.color1": "Color Grade",
+    "work.thumb.faceless": "Faceless AI",
+    "work.thumb.camera3d": "Camera 3D",
   },
   vi: {
 
@@ -202,7 +211,7 @@ const translations = {
     "work.anim1.approach": "Chuyển động mượt, typography rõ nét và keyframe tinh chỉnh kỹ trên Fusion.",
     "work.anim1.outcome": "Tạo nên nhịp hình sắc nét, giàu năng lượng mà vẫn giữ trọn thông điệp.",
     "work.anim1.buttonTitle": "Đồ họa chuyển động DaVinci Resolve",
-    "work.watchVideo": "Xem video",
+    "work.watchVideo": "Phát video",
 
     "work.video6.alt": "Dựng Video Talking Head",
     "work.video6.title": "Dựng Video Talking Head",
@@ -358,14 +367,23 @@ const translations = {
     "work.tag.verticalEditing": "Dựng video dọc",
     "work.tag.visualRhythm": "Nhịp điệu hình ảnh",
     "work.title": "Dự án tiêu biểu",
+    "work.vault.alt": "Kho tổng hợp dự án trên Google Drive của Nguyen Quang Nhat",
     "work.vault.badge": "✦ Kho dự án · Drive",
     "work.vault.chip1": "Phim tài liệu + AI",
     "work.vault.chip2": "Bản thử Motion",
     "work.vault.chip3": "Mẫu chỉnh màu",
-    "work.vault.cta": "Mở kho dự án Google Drive ↗",
+    "work.vault.cta": "Mở kho Drive ↗",
     "work.vault.desc": "Xem trọn bộ thư mục Google Drive gồm thêm nhiều dự án khách hàng, phim tài liệu + AI, motion và chỉnh màu.",
     "work.vault.shortcut": "Tất cả dự án (Drive) ↗",
+    "work.vault.shortcutShort": "Kho Drive ↗",
     "work.vault.title": "Kho dự án đầy đủ",
+    "work.thumb.vault": "Kho Drive",
+    "work.thumb.sfx1": "SFX & UI",
+    "work.thumb.anim1": "Motion 2D",
+    "work.thumb.video6": "Talking Head",
+    "work.thumb.color1": "Chỉnh màu",
+    "work.thumb.faceless": "Faceless AI",
+    "work.thumb.camera3d": "Camera 3D",
   },
 };
 
@@ -861,7 +879,7 @@ if (floatingContact && "IntersectionObserver" in window) {
   });
 }
 
-/* ---------- Selected Works Cinema Theater Showcase (phimhdcss 3-layer style) ---------- */
+/* ---------- Selected Works Cinema Theater Showcase (Option 3 + Drag-to-Switch) ---------- */
 const theaterStage = $("#theaterStage");
 const theaterThumbs = $$(".theater-thumb", $("#theaterThumbs") || document);
 
@@ -871,13 +889,14 @@ if (theaterStage && theaterThumbs.length) {
     {
       id: "vault",
       type: "vault",
+      img: "assets/work-drive-archive.webp",
       duration: "ALL",
-      quality: "DRIVE",
       tool: "Google Drive",
       ai: true,
       cats: [{ key: "work.vault.chip1" }, { key: "work.vault.chip2" }, { key: "work.vault.chip3" }],
       titleKey: "work.vault.title",
       originKey: "work.vault.origin",
+      altKey: "work.vault.alt",
       summaryKey: "work.vault.desc",
       href: DRIVE_URL,
     },
@@ -887,7 +906,6 @@ if (theaterStage && theaterThumbs.length) {
       img: "assets/work-sfx-motion.webp",
       video: "https://www.youtube.com/embed/hQsFsCbcP1c",
       duration: "00:20",
-      quality: "4K",
       tool: "DaVinci Resolve",
       cats: [{ key: "specialty.soundDesign" }, { key: "work.tag.uiMotion" }],
       titleKey: "work.sfx1.title",
@@ -901,7 +919,6 @@ if (theaterStage && theaterThumbs.length) {
       img: "assets/work-anim1.webp",
       video: "https://www.youtube.com/embed/9LsYHDiBpqc",
       duration: "00:24",
-      quality: "4K",
       tool: "DaVinci Resolve",
       cats: [{ key: "specialty.motionGraphics" }, { key: "work.tag.kineticType" }],
       titleKey: "work.anim1.title",
@@ -915,7 +932,6 @@ if (theaterStage && theaterThumbs.length) {
       img: "assets/work-talking-head.webp",
       video: "https://www.youtube.com/embed/xCT3bhYNHpM",
       duration: "00:20",
-      quality: "4K",
       tool: "DaVinci Resolve",
       cats: [{ key: "specialty.talkingHead" }, { key: "specialty.dynamicCaptions" }],
       titleKey: "work.video6.title",
@@ -929,7 +945,6 @@ if (theaterStage && theaterThumbs.length) {
       img: "assets/work-color-grading.webp",
       video: "https://www.youtube.com/embed/zfupyAZHkVg",
       duration: "01:00",
-      quality: "4K",
       tool: "DaVinci Resolve",
       cats: [{ key: "specialty.colorGrading" }],
       titleKey: "work.color1.title",
@@ -943,7 +958,6 @@ if (theaterStage && theaterThumbs.length) {
       img: "assets/work-faceless.webp",
       video: "https://www.youtube.com/embed/pL4peK2TFtE",
       duration: "01:18",
-      quality: "4K",
       tool: "✦ DaVinci Resolve + AI",
       ai: true,
       cats: [{ key: "work.tag.visualRhythm" }, { key: "specialty.motionGraphics" }],
@@ -958,7 +972,6 @@ if (theaterStage && theaterThumbs.length) {
       img: "assets/work-camera3d.webp",
       video: "https://www.youtube.com/embed/KQ8s-2CwAxE",
       duration: "01:02",
-      quality: "4K",
       tool: "✦ DaVinci Resolve + AI",
       ai: true,
       cats: [{ key: "about.skill.motion3d" }, { key: "work.tag.dataMotion" }],
@@ -972,7 +985,6 @@ if (theaterStage && theaterThumbs.length) {
   const ambienceEl = $("#theaterAmbience");
   const imgEl = $("#theaterImg");
   const counterEl = $("#workCounter");
-  const qualityEl = $("#theaterQuality");
   const durEl = $("#theaterDuration");
   const toolEl = $("#theaterTool");
   const tagsEl = $("#theaterTags");
@@ -980,16 +992,15 @@ if (theaterStage && theaterThumbs.length) {
   const originEl = $("#theaterOrigin");
   const descEl = $("#theaterDesc");
   const playBtn = $("#theaterPlayBtn");
-  const watchTextBtn = $("#theaterWatchText");
+  const playLabelEl = $("#theaterPlayLabel");
   const shortcutBtn = $("#theaterDriveShortcut");
-  const prevBtn = $("#workPrev");
-  const nextBtn = $("#workNext");
+  const thumbsWrap = $("#theaterThumbs");
 
   let activeIdx = 1;
   let switchTimer = null;
   let autoTimer = null;
   let userPaused = false;
-  const pad2 = (n) => String(n).padStart(2, "0");
+  let suppressNextClick = false;
 
   const openCurrentItem = (trigger = playBtn) => {
     const item = theaterProjects[activeIdx];
@@ -1006,11 +1017,20 @@ if (theaterStage && theaterThumbs.length) {
     activeIdx = (idx + theaterProjects.length) % theaterProjects.length;
     const item = theaterProjects[activeIdx];
 
+    theaterThumbs.forEach((btn, i) => {
+      const selected = i === activeIdx;
+      btn.classList.toggle("is-active", selected);
+      btn.setAttribute("aria-selected", String(selected));
+      if (selected && scrollThumb && thumbsWrap && thumbsWrap.scrollWidth > thumbsWrap.clientWidth) {
+        const targetLeft = btn.offsetLeft - (thumbsWrap.clientWidth - btn.offsetWidth) / 2;
+        thumbsWrap.scrollTo({ left: Math.max(0, targetLeft), behavior: reducedMotion.matches ? "auto" : "smooth" });
+      }
+    });
+
     const applyContent = () => {
       const isVault = item.type === "vault";
       theaterStage.classList.toggle("is-vault", isVault);
       if (counterEl) counterEl.textContent = String(activeIdx + 1);
-      if (qualityEl) qualityEl.textContent = item.quality;
       if (durEl) durEl.textContent = item.duration;
       if (toolEl) {
         toolEl.textContent = item.tool;
@@ -1029,31 +1049,27 @@ if (theaterStage && theaterThumbs.length) {
         });
       }
 
+      if (imgEl && item.img) {
+        imgEl.src = item.img;
+        imgEl.alt = translate(item.altKey);
+      }
+      if (ambienceEl && item.img) {
+        ambienceEl.style.backgroundImage = `url("${item.img}")`;
+      }
+
       if (isVault) {
-        if (ambienceEl) ambienceEl.style.backgroundImage = "";
-        if (watchTextBtn) watchTextBtn.textContent = translate("work.vault.cta");
+        if (playLabelEl) playLabelEl.textContent = translate("work.vault.cta");
+        if (playBtn) playBtn.setAttribute("aria-label", translate("work.vault.cta"));
+        if (shortcutBtn) shortcutBtn.hidden = true;
       } else {
-        if (imgEl) {
-          imgEl.src = item.img;
-          imgEl.alt = translate(item.altKey);
-        }
-        if (ambienceEl) ambienceEl.style.backgroundImage = `url("${item.img}")`;
+        if (playLabelEl) playLabelEl.textContent = translate("work.watchVideo");
         if (playBtn) {
+          playBtn.setAttribute("aria-label", translate("work.watchVideo"));
           playBtn.dataset.video = item.video;
           playBtn.dataset.title = translate(item.titleKey);
         }
-        if (watchTextBtn) watchTextBtn.textContent = translate("work.watchVideo");
+        if (shortcutBtn) shortcutBtn.hidden = false;
       }
-
-      const thumbsWrap = $("#theaterThumbs");
-      theaterThumbs.forEach((btn, i) => {
-        const selected = i === activeIdx;
-        btn.setAttribute("aria-selected", String(selected));
-        if (selected && scrollThumb && thumbsWrap && thumbsWrap.scrollWidth > thumbsWrap.clientWidth) {
-          const targetLeft = btn.offsetLeft - (thumbsWrap.clientWidth - btn.offsetWidth) / 2;
-          thumbsWrap.scrollTo({ left: Math.max(0, targetLeft), behavior: reducedMotion.matches ? "auto" : "smooth" });
-        }
-      });
     };
 
     if (!animate || reducedMotion.matches) {
@@ -1066,7 +1082,7 @@ if (theaterStage && theaterThumbs.length) {
       applyContent();
       theaterStage.classList.remove("is-switching");
       switchTimer = null;
-    }, 160);
+    }, 150);
   };
 
   window.syncWorkTheaterLanguage = () => renderTheater(activeIdx, { animate: false });
@@ -1076,9 +1092,11 @@ if (theaterStage && theaterThumbs.length) {
       window.clearInterval(autoTimer);
       autoTimer = null;
     }
+    theaterStage.classList.add("is-paused");
   };
   const startAutoRotate = () => {
     if (reducedMotion.matches || userPaused || autoTimer) return;
+    theaterStage.classList.remove("is-paused");
     autoTimer = window.setInterval(() => {
       if (modal?.getAttribute("aria-hidden") === "false") return;
       renderTheater(activeIdx + 1, { animate: true, scrollThumb: false });
@@ -1094,28 +1112,9 @@ if (theaterStage && theaterThumbs.length) {
     });
   });
 
-  prevBtn?.addEventListener("click", (event) => {
-    event.stopPropagation();
-    userPaused = true;
-    stopAutoRotate();
-    renderTheater(activeIdx - 1, { animate: true, scrollThumb: true });
-  });
-
-  nextBtn?.addEventListener("click", (event) => {
-    event.stopPropagation();
-    userPaused = true;
-    stopAutoRotate();
-    renderTheater(activeIdx + 1, { animate: true, scrollThumb: true });
-  });
-
   playBtn?.addEventListener("click", (event) => {
     event.stopPropagation();
     openCurrentItem(playBtn);
-  });
-
-  watchTextBtn?.addEventListener("click", (event) => {
-    event.stopPropagation();
-    openCurrentItem(watchTextBtn);
   });
 
   shortcutBtn?.addEventListener("click", (event) => {
@@ -1123,8 +1122,58 @@ if (theaterStage && theaterThumbs.length) {
     trackEvent("contact_click", { label: "Google Drive Archive" });
   });
 
-  // Bấm vào bất kỳ đâu trên ảnh lớn / sân khấu là phát video ngay (hoặc mở Drive nếu đang chọn Drive)
+  // Giữ chuột trái trên ảnh lớn kéo qua trái / phải để chuyển video
+  let mouseDragging = false;
+  let dragMoved = false;
+  let dragStartX = 0;
+  let dragDeltaX = 0;
+
+  theaterStage.addEventListener("mousedown", (event) => {
+    if (event.button !== 0) return;
+    if (event.target.closest("button, a, .theater-thumbs")) return;
+    mouseDragging = true;
+    dragMoved = false;
+    dragStartX = event.clientX;
+    dragDeltaX = 0;
+  });
+
+  window.addEventListener("mousemove", (event) => {
+    if (!mouseDragging) return;
+    dragDeltaX = event.clientX - dragStartX;
+    if (Math.abs(dragDeltaX) > 10) {
+      dragMoved = true;
+      theaterStage.classList.add("is-dragging");
+      if (imgEl) {
+        const shift = Math.max(-85, Math.min(85, dragDeltaX * 0.32));
+        imgEl.style.transform = `translate3d(${shift}px, 0, 0) scale(1.03)`;
+      }
+    }
+  }, { passive: true });
+
+  const finishMouseDrag = () => {
+    if (!mouseDragging) return;
+    mouseDragging = false;
+    theaterStage.classList.remove("is-dragging");
+    if (imgEl) imgEl.style.transform = "";
+    if (dragMoved) {
+      suppressNextClick = true;
+      window.setTimeout(() => { suppressNextClick = false; }, 120);
+      if (Math.abs(dragDeltaX) >= 55) {
+        userPaused = true;
+        stopAutoRotate();
+        renderTheater(activeIdx + (dragDeltaX < 0 ? 1 : -1), { animate: true, scrollThumb: true });
+      }
+    }
+    dragDeltaX = 0;
+    dragMoved = false;
+  };
+
+  window.addEventListener("mouseup", finishMouseDrag);
+  window.addEventListener("blur", finishMouseDrag);
+
+  // Bấm (không kéo) vào bất kỳ đâu trên ảnh lớn là phát video ngay (hoặc mở Drive nếu đang chọn Kho Drive)
   theaterStage.addEventListener("click", (event) => {
+    if (suppressNextClick) return;
     if (event.target.closest("button, a, .theater-thumbs")) return;
     openCurrentItem(playBtn);
   });
@@ -1132,6 +1181,15 @@ if (theaterStage && theaterThumbs.length) {
   theaterStage.addEventListener("mouseenter", stopAutoRotate);
   theaterStage.addEventListener("mouseleave", startAutoRotate);
 
+  // Hỗ trợ bàn phím mũi tên trái / phải khi đang chọn trong khu vực dự án
+  theaterStage.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    userPaused = true;
+    stopAutoRotate();
+    renderTheater(activeIdx + (event.key === "ArrowRight" ? 1 : -1), { animate: true, scrollThumb: true });
+  });
+
+  // Vuốt cảm ứng trái / phải trên điện thoại & tablet
   let touchStartX = 0;
   let touchStartY = 0;
   theaterStage.addEventListener("touchstart", (event) => {

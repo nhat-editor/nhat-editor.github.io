@@ -6,6 +6,7 @@ import { runInNewContext } from "node:vm";
 
 const workPosters = [
   "assets/showreel-poster.webp",
+  "assets/work-drive-archive.webp",
   "assets/work-sfx-motion.webp",
   "assets/work-anim1.webp",
   "assets/work-talking-head.webp",
