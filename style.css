@@ -459,7 +459,6 @@ button {
     display: flex;
   }
 
-  .work-card,
   .hero-reel-card,
   .floating-contact {
     backdrop-filter: blur(10px);
@@ -971,67 +970,6 @@ button {
   transform: translate3d(0, -2px, 0);
 }
 
-/* ============ SHOWREEL ============ */
-.showreel {
-  padding: 8rem 0;
-  position: relative;
-  z-index: 10;
-}
-
-.reel-wrap {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-}
-
-.reel-poster,
-.reel-video {
-  position: absolute;
-  inset: 0;
-}
-
-.reel-poster img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.reel-poster::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(5, 8, 6, 0.4);
-}
-
-.reel-play {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 2;
-  color: var(--accent);
-  transition: transform .3s var(--ease);
-}
-
-.reel-play:hover {
-  transform: translate(-50%, -50%) scale(1.1);
-  filter: drop-shadow(0 0 15px var(--accent));
-}
-
-.reel-poster.hidden {
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .4s, visibility .4s;
-}
-
-.reel-video iframe {
-  width: 100%;
-  height: 100%;
-}
-
 /* ============ WORK (CINEMA THEATER SHOWCASE — OPTION 3 EDGE-TO-EDGE + DRAG) ============ */
 .work {
   padding: 7.5rem 0;
@@ -1192,6 +1130,7 @@ button {
   position: relative;
   z-index: 4;
   width: 100%;
+  min-width: 0;
   max-width: var(--site-max);
   margin: 0 auto;
   padding: 2.2rem var(--gutter) 2.5rem;
@@ -1202,6 +1141,7 @@ button {
 
 .theater-info {
   max-width: 550px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: .82rem;
@@ -1299,6 +1239,7 @@ button {
   justify-content: space-between;
   gap: 1.5rem;
   width: 100%;
+  min-width: 0;
 }
 
 .theater-actions {
@@ -1777,37 +1718,6 @@ button {
   background: linear-gradient(90deg, rgba(34, 199, 154, 0.24), rgba(255, 255, 255, 0.08), transparent);
 }
 
-.about-stats {
-  display: flex;
-  gap: 3rem;
-  margin: 2.5rem 0;
-  padding: 2rem 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.about-stats div {
-  display: flex;
-  flex-direction: column;
-}
-
-.about-stats strong {
-  font-family: var(--serif);
-  font-size: 2.5rem;
-  font-weight: 400;
-  color: var(--accent);
-  line-height: 1;
-  text-shadow: 0 0 20px var(--accent-glow);
-}
-
-.about-stats span {
-  font-size: .75rem;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
-  margin-top: .5rem;
-}
-
 @media (max-width: 1180px) {
   .about-grid {
     grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
@@ -1854,10 +1764,6 @@ button {
   .toolkit-divider {
     width: 100%;
     height: 1px;
-  }
-
-  .about-stats {
-    gap: 2rem;
   }
 }
 
@@ -2190,25 +2096,9 @@ button {
   color: var(--accent-gold);
 }
 
-/* Text hover & mobile scroll-active polish for Work, Expectations & Contact headings */
-.work-card.is-active-view {
-  transform: translateY(-5px);
+/* Text hover & mobile scroll-active polish for About, Expectations & Contact headings */
+.about-toolkit.is-active-view {
   border-color: rgba(143, 227, 176, 0.45);
-}
-
-.work-card:hover .work-title,
-.work-card.is-active-view .work-title {
-  color: #ffffff;
-  text-shadow: 0 0 20px rgba(34, 199, 154, 0.3);
-}
-
-.work-card:hover .case-study p,
-.work-card.is-active-view .case-study p {
-  color: #cfe0d8;
-}
-
-.case-study p {
-  transition: color .35s var(--ease);
 }
 
 .expectations-grid article h3,
@@ -2263,14 +2153,14 @@ button {
 
 /* ============ SMOOTH GPU SPOTLIGHT GLOW (DESKTOP HOVER ONLY) ============ */
 @media (hover: hover) and (pointer: fine) {
-  .work-card,
+  .about-toolkit,
   .service-card.fusion-node,
   .expectations-grid article {
     --mx: 50%;
     --my: 50%;
   }
 
-  .work-card::before,
+  .about-toolkit::before,
   .service-card.fusion-node::before,
   .expectations-grid article::before {
     content: "";
@@ -2288,7 +2178,6 @@ button {
     background: radial-gradient(360px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.18), transparent 65%);
   }
 
-  .work-card--vault::before,
   .fusion-node--3::before {
     background: radial-gradient(380px circle at var(--mx) var(--my), rgba(124, 107, 255, 0.2), transparent 65%);
   }
@@ -2297,7 +2186,7 @@ button {
     background: radial-gradient(360px circle at var(--mx) var(--my), rgba(229, 184, 105, 0.16), transparent 65%);
   }
 
-  .work-card:hover::before,
+  .about-toolkit:hover::before,
   .service-card.fusion-node:hover::before,
   .expectations-grid article:hover::before {
     opacity: 1;
@@ -2308,7 +2197,8 @@ button {
     overflow: hidden;
   }
 
-  .service-card.fusion-node > :not(.node-port),
+  .about-toolkit > *,
+  .service-card.fusion-node > *,
   .expectations-grid article > * {
     position: relative;
     z-index: 1;
@@ -2556,83 +2446,6 @@ button {
   }
 }
 
-.work-card:nth-child(3n) {
-  grid-column: auto;
-}
-
-.work-card:nth-child(3n) .work-thumb,
-.work-thumb {
-  aspect-ratio: 16 / 9;
-}
-
-.work-thumb>img,
-.work-preview {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.work-preview {
-  z-index: 1;
-  opacity: 0;
-  transition: opacity .35s ease;
-}
-
-.work-card.is-previewing .work-preview {
-  opacity: 1;
-}
-
-.work-overlay {
-  z-index: 2;
-}
-
-.concept-label {
-  align-self: flex-start;
-  margin-bottom: .75rem;
-  padding: .35rem .65rem;
-  border-radius: 999px;
-  border: 1px solid rgba(143, 227, 176, .45);
-  background: rgba(5, 8, 6, .72);
-  color: var(--accent-light);
-  font-size: .62rem;
-  letter-spacing: .13em;
-  text-transform: uppercase;
-}
-
-.preview-hint {
-  position: absolute;
-  z-index: 3;
-  top: 1rem;
-  right: 1rem;
-  padding: .45rem .7rem;
-  border-radius: 999px;
-  background: rgba(5, 8, 6, .72);
-  border: 1px solid var(--border);
-  color: var(--ink-dim);
-  font-size: .65rem;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-
-.case-study {
-  display: grid;
-  gap: .65rem;
-  margin-bottom: 1.25rem;
-}
-
-.case-study p {
-  color: var(--ink-dim);
-  font-size: .94rem;
-  line-height: 1.64;
-}
-
-.case-study strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
 .about-principles {
   display: flex;
   flex-wrap: wrap;
@@ -2737,25 +2550,6 @@ button {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     background: rgba(10, 16, 13, 0.85);
-  }
-
-  .work-grid.work-carousel {
-    gap: 1rem;
-    padding-right: 1.25rem;
-  }
-
-  .work-grid.work-carousel > .work-card {
-    /* Mobile: 82vw để luôn lộ rõ ~18% thẻ kế tiếp bên phải -> khách biết ngay có video tiếp theo */
-    flex: 0 0 82vw;
-  }
-
-  .work-arrow {
-    width: 42px;
-    height: 42px;
-  }
-
-  .preview-hint {
-    display: none;
   }
 
   .hero-motion span {
@@ -2922,8 +2716,6 @@ body.no-scroll .floating-contact,
     transition-duration: .01ms !important;
   }
 
-  .work-preview,
-  .preview-hint,
   .cursor-dot,
   .cursor-ring {
     display: none !important;

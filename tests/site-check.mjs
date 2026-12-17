@@ -200,7 +200,7 @@ test("crawler files and the rendered social card target the public site", () => 
 });
 
 test("main index.html is Upwork-safe without direct off-platform contact details", () => {
-  assert.doesNotMatch(html, /mailto:|zalo\.me|wa\.me|Nhatfreelancer\.dv@gmail\.com|contact\.html/i);
+  assert.doesNotMatch(html, /mailto:|zalo\.me|wa\.me|Nhatfreelancer\.dv@gmail\.com|contact\.html|github\.com\/nhat-editor/i);
   assert.match(html, /upwork\.com\/freelancers\//);
 });
 

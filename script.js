@@ -589,15 +589,15 @@ if (dot && ring && hoverCapable.matches && !reducedMotion.matches) {
   };
 
   const updateCursorFromTarget = (target) => {
-    const el = target && target.closest ? target.closest("a, button, [data-cursor='hover'], [data-cursor='play'], .work-card") : null;
+    const el = target && target.closest ? target.closest("a, button, [data-cursor='hover'], [data-cursor='play']") : null;
     if (!el) {
       setCursorMode(CURSOR_IDLE_SCALE);
       return;
     }
     const isTheaterVault = (el.id === "theaterStage" || el.id === "theaterPlayBtn") && Boolean(el.closest("#theaterStage.is-vault"));
-    if (el.classList.contains("work-card--vault") || isTheaterVault) {
+    if (isTheaterVault) {
       setCursorMode(CURSOR_LABEL_SCALE, { label: "OPEN ↗", vault: true });
-    } else if (el.dataset.cursor === "play" || el.classList.contains("work-card")) {
+    } else if (el.dataset.cursor === "play") {
       setCursorMode(CURSOR_LABEL_SCALE, { label: "PLAY" });
     } else {
       setCursorMode(CURSOR_HOVER_SCALE, { hover: true });
@@ -607,7 +607,7 @@ if (dot && ring && hoverCapable.matches && !reducedMotion.matches) {
   document.addEventListener("mouseover", (event) => updateCursorFromTarget(event.target), { passive: true });
 
   /* Smooth GPU spotlight glow on interactive cards */
-  $$(".work-card, .service-card.fusion-node, .expectations-grid article").forEach((card) => {
+  $$(".about-toolkit, .service-card.fusion-node, .expectations-grid article").forEach((card) => {
     let rect = null;
     card.addEventListener("mouseenter", () => { rect = card.getBoundingClientRect(); }, { passive: true });
     card.addEventListener("mousemove", (event) => {
@@ -651,6 +651,7 @@ if (!reducedMotion.matches && hoverCapable.matches && typeof Lenis !== "undefine
 
 $$('a[href^="#"]').forEach((link) => {
   link.addEventListener("click", (event) => {
+    if (link.hasAttribute("data-open-showreel")) return;
     const id = link.getAttribute("href");
     if (!id || id === "#") return;
     const target = $(id);
@@ -661,65 +662,6 @@ $$('a[href^="#"]').forEach((link) => {
     if (link.classList.contains("skip-link")) target.focus({ preventScroll: true });
   });
 });
-
-/* ---------- Lazy showreel ---------- */
-function loadShowreel() {
-  const container = $(".reel-video");
-  const poster = $(".reel-poster");
-  if (!container || container.querySelector("iframe")) return;
-
-  const iframe = document.createElement("iframe");
-  const source = container.dataset.showreelSrc;
-  iframe.src = `${source}${source.includes("?") ? "&" : "?"}autoplay=1&rel=0`;
-  iframe.title = translate("showreel.iframeTitle");
-  iframe.dataset.i18nAttr = "title:showreel.iframeTitle";
-  iframe.allow = "autoplay; encrypted-media; picture-in-picture; web-share";
-  iframe.referrerPolicy = "strict-origin-when-cross-origin";
-  iframe.allowFullscreen = true;
-  container.append(iframe);
-  poster?.classList.add("hidden");
-  trackEvent("play_showreel");
-}
-
-$(".reel-play")?.addEventListener("click", loadShowreel);
-
-/* ---------- Capability-aware work previews ---------- */
-function initPreviewCards() {
-  $$(".work-card[data-preview]").forEach((card) => {
-    const video = $(".work-preview", card);
-    const source = $("source[data-src]", video);
-    if (!video || !source) return;
-
-    const loadPreview = () => {
-      if (!source.src) {
-        source.src = source.dataset.src;
-        video.load();
-      }
-    };
-    const playPreview = () => {
-      if (reducedMotion.matches) return;
-      loadPreview();
-      const playback = video.play();
-      if (playback) playback.then(() => card.classList.add("is-previewing")).catch(() => card.classList.remove("is-previewing"));
-    };
-    const stopPreview = () => {
-      video.pause();
-      video.currentTime = 0;
-      card.classList.remove("is-previewing");
-    };
-
-    if (hoverCapable.matches) {
-      card.addEventListener("mouseenter", playPreview);
-      card.addEventListener("mouseleave", stopPreview);
-    }
-    card.addEventListener("focusin", playPreview);
-    card.addEventListener("focusout", (event) => {
-      if (!card.contains(event.relatedTarget)) stopPreview();
-    });
-    video.addEventListener("error", stopPreview);
-  });
-}
-initPreviewCards();
 
 /* ---------- Accessible project modal ---------- */
 const modal = $("#modal");
@@ -754,6 +696,7 @@ function openModal(videoUrl, title, trigger) {
   modal.setAttribute("aria-hidden", "false");
   setPageInert(true);
   document.body.classList.add("no-scroll");
+  lenis?.stop();
   const focusCloseButton = () => {
     if (modal.getAttribute("aria-hidden") === "false") modalClose?.focus({ preventScroll: true });
   };
@@ -781,6 +724,7 @@ function closeModal() {
   modal.setAttribute("aria-hidden", "true");
   setPageInert(false);
   document.body.classList.remove("no-scroll");
+  lenis?.start();
 
   if (modalVideo) {
     modalVideo.pause();
@@ -796,15 +740,6 @@ function closeModal() {
   modalTrigger = null;
 }
 
-$$(".work-card").forEach((card) => {
-  const button = $(".work-btn[data-video]", card);
-  if (!button) return;
-  card.addEventListener("click", (event) => {
-    if (event.target.closest("a")) return;
-    openModal(button.dataset.video, button.dataset.title, button);
-  });
-});
-
 const heroReelCard = $(".hero-reel-card[data-video]");
 if (heroReelCard) {
   const openHeroReel = (trigger = heroReelCard) => {
@@ -818,7 +753,7 @@ if (heroReelCard) {
       openHeroReel(heroReelCard);
     }
   });
-  $$('[data-open-showreel], a[href="#showreel"]').forEach((trigger) => {
+  $$('[data-open-showreel]').forEach((trigger) => {
     trigger.addEventListener("click", (event) => {
       event.preventDefault();
       setMenuOpen(false);
@@ -869,8 +804,8 @@ if (!reducedMotion.matches && typeof gsap !== "undefined") {
   });
 }
 
-$$('a[href^="mailto:"], .contact-mail, .socials a[target="_blank"], .work-card--vault').forEach((link) => {
-  link.addEventListener("click", () => trackEvent("contact_click", { label: link.classList.contains("work-card--vault") ? "Google Drive Archive" : link.textContent.trim() }));
+$$('a[href^="mailto:"], .contact-mail, .socials a[target="_blank"]').forEach((link) => {
+  link.addEventListener("click", () => trackEvent("contact_click", { label: link.textContent.trim() }));
 });
 
 /* ---------- Hide floating contact near contact/footer ---------- */
@@ -1240,7 +1175,7 @@ if (theaterStage && theaterThumbs.length) {
 
 /* ---------- Touch/Mobile scroll-active hover mirror (smooth IntersectionObserver) ---------- */
 if (!hoverCapable.matches && !reducedMotion.matches && "IntersectionObserver" in window) {
-  const scrollTargets = $$(".section-title, .contact-title, .work-card, .service-card.fusion-node, .expectations-grid article");
+  const scrollTargets = $$(".section-title, .contact-title, .about-toolkit, .service-card.fusion-node, .expectations-grid article");
   const activeObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       entry.target.classList.toggle("is-active-view", entry.isIntersecting);
