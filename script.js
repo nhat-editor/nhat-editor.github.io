@@ -523,8 +523,11 @@ if (dot && ring && hoverCapable.matches && !reducedMotion.matches) {
   let mouseY = 0;
   let ringX = 0;
   let ringY = 0;
-  let ringScale = 1;
-  let targetScale = 1;
+  const CURSOR_IDLE_SCALE = 0.48;
+  const CURSOR_HOVER_SCALE = 0.78;
+  const CURSOR_LABEL_SCALE = 1;
+  let ringScale = CURSOR_IDLE_SCALE;
+  let targetScale = CURSOR_IDLE_SCALE;
   let cursorVisible = false;
   let ringRaf = null;
 
@@ -532,12 +535,17 @@ if (dot && ring && hoverCapable.matches && !reducedMotion.matches) {
     ringX += (mouseX - ringX) * 0.16;
     ringY += (mouseY - ringY) * 0.16;
     ringScale += (targetScale - ringScale) * 0.18;
+    const settled =
+      Math.abs(mouseX - ringX) <= 0.1 &&
+      Math.abs(mouseY - ringY) <= 0.1 &&
+      Math.abs(targetScale - ringScale) <= 0.004;
+    if (settled) {
+      ringX = mouseX;
+      ringY = mouseY;
+      ringScale = targetScale;
+    }
     ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%) scale(${ringScale})`;
-    if (
-      Math.abs(mouseX - ringX) > 0.1 ||
-      Math.abs(mouseY - ringY) > 0.1 ||
-      Math.abs(targetScale - ringScale) > 0.005
-    ) {
+    if (!settled) {
       ringRaf = window.requestAnimationFrame(animateRing);
     } else {
       ringRaf = null;
@@ -570,9 +578,11 @@ if (dot && ring && hoverCapable.matches && !reducedMotion.matches) {
 
   const setCursorMode = (scale, { hover = false, label = "", vault = false } = {}) => {
     targetScale = scale;
+    const hasLabel = Boolean(label);
     ring.classList.toggle("hover", hover);
-    ring.classList.toggle("is-labeled", Boolean(label));
+    ring.classList.toggle("is-labeled", hasLabel);
     ring.classList.toggle("is-vault", vault);
+    dot.classList.toggle("is-hidden-for-label", hasLabel);
     if (label) ring.dataset.label = label;
     else ring.removeAttribute("data-label");
     scheduleRing();
@@ -581,16 +591,16 @@ if (dot && ring && hoverCapable.matches && !reducedMotion.matches) {
   const updateCursorFromTarget = (target) => {
     const el = target && target.closest ? target.closest("a, button, [data-cursor='hover'], [data-cursor='play'], .work-card") : null;
     if (!el) {
-      setCursorMode(1);
+      setCursorMode(CURSOR_IDLE_SCALE);
       return;
     }
     const isTheaterVault = (el.id === "theaterStage" || el.id === "theaterPlayBtn") && Boolean(el.closest("#theaterStage.is-vault"));
     if (el.classList.contains("work-card--vault") || isTheaterVault) {
-      setCursorMode(2.05, { label: "OPEN ↗", vault: true });
+      setCursorMode(CURSOR_LABEL_SCALE, { label: "OPEN ↗", vault: true });
     } else if (el.dataset.cursor === "play" || el.classList.contains("work-card")) {
-      setCursorMode(2.05, { label: "PLAY" });
+      setCursorMode(CURSOR_LABEL_SCALE, { label: "PLAY" });
     } else {
-      setCursorMode(1.65, { hover: true });
+      setCursorMode(CURSOR_HOVER_SCALE, { hover: true });
     }
   };
 
@@ -994,6 +1004,8 @@ if (theaterStage && theaterThumbs.length) {
   const playBtn = $("#theaterPlayBtn");
   const playLabelEl = $("#theaterPlayLabel");
   const shortcutBtn = $("#theaterDriveShortcut");
+  const prevBtn = $("#workPrev");
+  const nextBtn = $("#workNext");
   const thumbsWrap = $("#theaterThumbs");
 
   let activeIdx = 1;
@@ -1115,6 +1127,20 @@ if (theaterStage && theaterThumbs.length) {
   playBtn?.addEventListener("click", (event) => {
     event.stopPropagation();
     openCurrentItem(playBtn);
+  });
+
+  prevBtn?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    userPaused = true;
+    stopAutoRotate();
+    renderTheater(activeIdx - 1, { animate: true, scrollThumb: true });
+  });
+
+  nextBtn?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    userPaused = true;
+    stopAutoRotate();
+    renderTheater(activeIdx + 1, { animate: true, scrollThumb: true });
   });
 
   shortcutBtn?.addEventListener("click", (event) => {
