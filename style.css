@@ -1078,16 +1078,19 @@ button {
 
 .work-theater {
   position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
 }
 
 .theater-stage {
   position: relative;
-  min-height: 600px;
-  border-radius: 26px;
-  overflow: hidden;
-  border: 1px solid rgba(34, 199, 154, 0.24);
+  min-height: clamp(580px, 74vh, 740px);
+  border-radius: 0;
+  overflow: clip;
+  border-top: 1px solid rgba(34, 199, 154, 0.22);
+  border-bottom: 1px solid rgba(34, 199, 154, 0.22);
   background: #070c09;
-  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65), 0 0 54px rgba(34, 199, 154, 0.08);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -1096,8 +1099,9 @@ button {
 }
 
 .theater-stage.is-vault {
-  border-color: rgba(124, 107, 255, 0.45);
-  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65), 0 0 60px rgba(124, 107, 255, 0.18);
+  border-top-color: rgba(124, 107, 255, 0.42);
+  border-bottom-color: rgba(124, 107, 255, 0.42);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(124, 107, 255, 0.14);
 }
 
 /* Layer 0: Ambience màu thực tỏa từ chính bức ảnh dự án */
@@ -1123,13 +1127,13 @@ button {
     linear-gradient(150deg, #0d1814 0%, #050907 100%);
 }
 
-/* Layer 1: Ảnh dự án neo 72% bên phải + mask-image tan mềm ở mép trái */
+/* Layer 1: Ảnh dự án neo 74% bên phải tràn sát mép màn + mask-image tan mềm ở mép trái */
 .theater-backdrop {
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
-  width: 72%;
+  width: 74%;
   z-index: 1;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.72) 15%, #000 30%, #000 100%);
   mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.72) 15%, #000 30%, #000 100%);
@@ -1164,8 +1168,8 @@ button {
   inset: 0;
   z-index: 2;
   background:
-    linear-gradient(90deg, #070c09 0%, rgba(7, 12, 9, 0.92) 25%, rgba(7, 12, 9, 0.36) 42%, transparent 58%),
-    linear-gradient(180deg, rgba(7, 12, 9, 0.44) 0%, transparent 18%, transparent 66%, rgba(7, 12, 9, 0.94) 100%);
+    linear-gradient(90deg, #070c09 0%, rgba(7, 12, 9, 0.92) 24%, rgba(7, 12, 9, 0.36) 40%, transparent 56%),
+    linear-gradient(180deg, rgba(7, 12, 9, 0.42) 0%, transparent 18%, transparent 66%, rgba(7, 12, 9, 0.94) 100%);
   pointer-events: none;
 }
 
@@ -1173,10 +1177,10 @@ button {
   background: linear-gradient(90deg, rgba(6, 10, 14, 0.86) 0%, rgba(6, 10, 14, 0.35) 65%, transparent 100%);
 }
 
-/* 2 mũi tên kính mờ hai bên */
+/* 2 mũi tên kính mờ hai bên sát mép màn hình */
 .theater-arrow {
   position: absolute;
-  top: 44%;
+  top: 46%;
   transform: translateY(-50%);
   z-index: 6;
   width: 48px;
@@ -1192,8 +1196,8 @@ button {
   transition: transform .3s var(--ease), background .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease);
 }
 
-.theater-arrow--prev { left: 1.15rem; }
-.theater-arrow--next { right: 1.15rem; }
+.theater-arrow--prev { left: clamp(0.85rem, 1.8vw, 1.8rem); }
+.theater-arrow--next { right: clamp(0.85rem, 1.8vw, 1.8rem); }
 
 .theater-arrow:hover {
   transform: translateY(-50%) scale(1.08);
@@ -1206,10 +1210,13 @@ button {
 .theater-inner {
   position: relative;
   z-index: 4;
-  padding: 2.5rem 2.25rem 2.4rem 4.8rem;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 3rem clamp(4.2rem, 5.5vw, 5.4rem) 2.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 2rem;
 }
 
 .theater-info {

@@ -1045,11 +1045,13 @@ if (theaterStage && theaterThumbs.length) {
         if (watchTextBtn) watchTextBtn.textContent = translate("work.watchVideo");
       }
 
+      const thumbsWrap = $("#theaterThumbs");
       theaterThumbs.forEach((btn, i) => {
         const selected = i === activeIdx;
         btn.setAttribute("aria-selected", String(selected));
-        if (selected && scrollThumb && typeof btn.scrollIntoView === "function") {
-          btn.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "nearest", inline: "center" });
+        if (selected && scrollThumb && thumbsWrap && thumbsWrap.scrollWidth > thumbsWrap.clientWidth) {
+          const targetLeft = btn.offsetLeft - (thumbsWrap.clientWidth - btn.offsetWidth) / 2;
+          thumbsWrap.scrollTo({ left: Math.max(0, targetLeft), behavior: reducedMotion.matches ? "auto" : "smooth" });
         }
       });
     };
