@@ -1009,7 +1009,7 @@ if (theaterStage && theaterThumbs.length) {
     const applyContent = () => {
       const isVault = item.type === "vault";
       theaterStage.classList.toggle("is-vault", isVault);
-      if (counterEl) counterEl.textContent = `${pad2(activeIdx + 1)} / ${pad2(theaterProjects.length)}`;
+      if (counterEl) counterEl.textContent = String(activeIdx + 1);
       if (qualityEl) qualityEl.textContent = item.quality;
       if (durEl) durEl.textContent = item.duration;
       if (toolEl) {
