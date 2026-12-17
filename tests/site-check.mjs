@@ -139,9 +139,8 @@ test("theater showcase ships all 6 video posters, 7 selectable thumbs, and the D
   }
 });
 
-test("concept copy avoids fabricated proof and sets a clear goal", () => {
-  assert.match(html, /class="theater-case"/);
-  assert.match(html, /Goal:/);
+test("concept copy avoids fabricated proof and sets a clear summary", () => {
+  assert.match(html, /class="theater-desc"/);
   assert.doesNotMatch(html, /Happy Clients|Videos Delivered|150\+|40\+/);
 });
 

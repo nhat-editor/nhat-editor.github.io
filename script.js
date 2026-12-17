@@ -145,6 +145,19 @@ const translations = {
     "work.sfx1.brief": "Pair crisp UI motion graphics with tactile sound effects built in DaVinci Resolve.",
     "work.sfx1.buttonTitle": "SFX & UI Motion Graphics",
     "work.sfx1.outcome": "Every visual move feels snappy, tactile, and immediately engaging.",
+    "work.anim1.origin": "DaVinci Resolve · Fusion Motion & Typography",
+    "work.anim1.summary": "Custom motion graphics built natively in DaVinci Resolve with smooth easing, crisp typography, and high-energy pacing.",
+    "work.camera3d.origin": "DaVinci Resolve + AI · Fusion 3D Camera Rig",
+    "work.camera3d.summary": "Technical data and infrastructure visualized in one continuous 3D camera journey with depth lighting and clean HUD callouts.",
+    "work.color1.origin": "DaVinci Resolve Color Grading · Before & After",
+    "work.color1.summary": "Targeted hue correction and contrast shaping to balance skin tones and elevate flat footage into a natural, cinematic grade.",
+    "work.faceless.origin": "DaVinci Resolve + AI · Visual Storytelling",
+    "work.faceless.summary": "Faceless explainer driven entirely by AI-assisted visual assets, custom motion graphics, and tight audio-visual rhythm.",
+    "work.sfx1.origin": "DaVinci Resolve · Halftone UI & Sound Design",
+    "work.sfx1.summary": "Pair crisp UI motion graphics with tactile sound effects built in DaVinci Resolve — halftone animation, frame-accurate SFX hits, and tight rhythm.",
+    "work.vault.origin": "Google Drive · Complete Video Collection",
+    "work.video6.origin": "DaVinci Resolve · YouTube Talking-Head Cut",
+    "work.video6.summary": "Raw A-roll shaped into a tight, engaging talking-head cut with crisp jump cuts, kinetic captions, and seamless transitions.",
     "work.sfx1.title": "SFX & UI Motion Graphics",
     "work.swipeHint": "Swipe to explore →",
     "work.camera3d.alt": "3D Camera Motion Graphics",
@@ -305,6 +318,19 @@ const translations = {
     "work.sfx1.brief": "Kết hợp đồ họa giao diện sắc nét với thiết kế âm thanh (SFX) đồng bộ trên DaVinci Resolve.",
     "work.sfx1.buttonTitle": "SFX & Đồ họa chuyển động UI",
     "work.sfx1.outcome": "Mỗi chuyển động đều có lực, sắc nét và thu hút ngay từ giây đầu tiên.",
+    "work.anim1.origin": "DaVinci Resolve · Fusion Motion & Typography",
+    "work.anim1.summary": "Hệ thống motion graphics dựng trực tiếp trên DaVinci Resolve với chuyển động mượt, typography rõ nét và nhịp hình giàu năng lượng.",
+    "work.camera3d.origin": "DaVinci Resolve + AI · Fusion 3D Camera Rig",
+    "work.camera3d.summary": "Trực quan hóa dữ liệu và hạ tầng kỹ thuật bằng một cú máy camera 3D liền mạch kết hợp hình ảnh AI, ánh sáng chiều sâu và HUD tinh gọn.",
+    "work.color1.origin": "Chỉnh màu DaVinci Resolve · Before & After",
+    "work.color1.summary": "Cân bằng sắc da và nâng khung hình thô lên tông màu tự nhiên, có chiều sâu bằng tinh chỉnh tương phản và khử ám màu chuẩn xác.",
+    "work.faceless.origin": "DaVinci Resolve + AI · Kể chuyện bằng hình ảnh",
+    "work.faceless.summary": "Video giải thích dạng faceless cuốn hút hoàn toàn bằng hình ảnh tạo cùng AI, motion graphics thiết kế riêng và nhịp âm thanh chặt chẽ.",
+    "work.sfx1.origin": "DaVinci Resolve · Halftone UI & Thiết kế âm thanh",
+    "work.sfx1.summary": "Kết hợp đồ họa giao diện phong cách halftone sắc nét với các điểm nhấn SFX khớp từng khung hình, tạo nhịp xem có lực và cuốn hút.",
+    "work.vault.origin": "Google Drive · Thư mục tổng hợp dự án",
+    "work.video6.origin": "DaVinci Resolve · Dựng Talking Head cho YouTube",
+    "work.video6.summary": "Biến file quay thô thành video talking head gọn gàng, cuốn hút với nhịp cắt chắc tay, phụ đề động và chuyển cảnh mượt mà.",
     "work.sfx1.title": "SFX & Đồ họa chuyển động UI",
     "work.swipeHint": "Vuốt ngang để xem thêm →",
     "work.camera3d.alt": "Đồ họa Camera 3D",
@@ -534,23 +560,23 @@ if (dot && ring && hoverCapable.matches && !reducedMotion.matches) {
     scheduleRing();
   };
 
-  $$("a, button, [data-cursor='hover'], [data-cursor='play']").forEach((element) => {
-    element.addEventListener("mouseenter", () => {
-      if (element.classList.contains("work-card--vault")) {
-        setCursorMode(2.05, { label: "OPEN ↗", vault: true });
-      } else if (element.dataset.cursor === "play") {
-        setCursorMode(2.05, { label: "PLAY" });
-      } else {
-        setCursorMode(1.65, { hover: true });
-      }
-    });
-    element.addEventListener("mouseleave", () => setCursorMode(1));
-  });
+  const updateCursorFromTarget = (target) => {
+    const el = target && target.closest ? target.closest("a, button, [data-cursor='hover'], [data-cursor='play'], .work-card") : null;
+    if (!el) {
+      setCursorMode(1);
+      return;
+    }
+    const isTheaterVault = (el.id === "theaterStage" || el.id === "theaterPlayBtn") && Boolean(el.closest("#theaterStage.is-vault"));
+    if (el.classList.contains("work-card--vault") || isTheaterVault) {
+      setCursorMode(2.05, { label: "OPEN ↗", vault: true });
+    } else if (el.dataset.cursor === "play" || el.classList.contains("work-card")) {
+      setCursorMode(2.05, { label: "PLAY" });
+    } else {
+      setCursorMode(1.65, { hover: true });
+    }
+  };
 
-  $$(".work-card:not(.work-card--vault)").forEach((card) => {
-    card.addEventListener("mouseenter", () => setCursorMode(2.05, { label: "PLAY" }));
-    card.addEventListener("mouseleave", () => setCursorMode(1));
-  });
+  document.addEventListener("mouseover", (event) => updateCursorFromTarget(event.target), { passive: true });
 
   /* Smooth GPU spotlight glow on interactive cards */
   $$(".work-card, .service-card.fusion-node, .expectations-grid article").forEach((card) => {
@@ -835,7 +861,7 @@ if (floatingContact && "IntersectionObserver" in window) {
   });
 }
 
-/* ---------- Selected Works Cinema Theater Showcase ---------- */
+/* ---------- Selected Works Cinema Theater Showcase (phimhdcss 3-layer style) ---------- */
 const theaterStage = $("#theaterStage");
 const theaterThumbs = $$(".theater-thumb", $("#theaterThumbs") || document);
 
@@ -845,10 +871,14 @@ if (theaterStage && theaterThumbs.length) {
     {
       id: "vault",
       type: "vault",
-      duration: "GOOGLE DRIVE",
-      tags: [{ text: "✦ Full Archive", ai: true }, { key: "work.vault.chip1" }, { key: "work.vault.chip3" }],
+      duration: "ALL",
+      quality: "DRIVE",
+      tool: "Google Drive",
+      ai: true,
+      cats: [{ key: "work.vault.chip1" }, { key: "work.vault.chip2" }, { key: "work.vault.chip3" }],
       titleKey: "work.vault.title",
-      descKey: "work.vault.desc",
+      originKey: "work.vault.origin",
+      summaryKey: "work.vault.desc",
       href: DRIVE_URL,
     },
     {
@@ -857,12 +887,13 @@ if (theaterStage && theaterThumbs.length) {
       img: "assets/work-sfx-motion.webp",
       video: "https://www.youtube.com/embed/hQsFsCbcP1c",
       duration: "00:20",
-      tags: [{ text: "DaVinci Resolve" }, { key: "specialty.soundDesign" }],
+      quality: "4K",
+      tool: "DaVinci Resolve",
+      cats: [{ key: "specialty.soundDesign" }, { key: "work.tag.uiMotion" }],
       titleKey: "work.sfx1.title",
+      originKey: "work.sfx1.origin",
       altKey: "work.sfx1.alt",
-      briefKey: "work.sfx1.brief",
-      approachKey: "work.sfx1.approach",
-      outcomeKey: "work.sfx1.outcome",
+      summaryKey: "work.sfx1.summary",
     },
     {
       id: "anim1",
@@ -870,12 +901,13 @@ if (theaterStage && theaterThumbs.length) {
       img: "assets/work-anim1.webp",
       video: "https://www.youtube.com/embed/9LsYHDiBpqc",
       duration: "00:24",
-      tags: [{ text: "DaVinci Resolve" }, { key: "specialty.motionGraphics" }],
+      quality: "4K",
+      tool: "DaVinci Resolve",
+      cats: [{ key: "specialty.motionGraphics" }, { key: "work.tag.kineticType" }],
       titleKey: "work.anim1.title",
+      originKey: "work.anim1.origin",
       altKey: "work.anim1.alt",
-      briefKey: "work.anim1.brief",
-      approachKey: "work.anim1.approach",
-      outcomeKey: "work.anim1.outcome",
+      summaryKey: "work.anim1.summary",
     },
     {
       id: "video6",
@@ -883,12 +915,13 @@ if (theaterStage && theaterThumbs.length) {
       img: "assets/work-talking-head.webp",
       video: "https://www.youtube.com/embed/xCT3bhYNHpM",
       duration: "00:20",
-      tags: [{ text: "DaVinci Resolve" }, { key: "specialty.dynamicCaptions" }],
+      quality: "4K",
+      tool: "DaVinci Resolve",
+      cats: [{ key: "specialty.talkingHead" }, { key: "specialty.dynamicCaptions" }],
       titleKey: "work.video6.title",
+      originKey: "work.video6.origin",
       altKey: "work.video6.alt",
-      briefKey: "work.video6.brief",
-      approachKey: "work.video6.approach",
-      outcomeKey: "work.video6.outcome",
+      summaryKey: "work.video6.summary",
     },
     {
       id: "color1",
@@ -896,12 +929,13 @@ if (theaterStage && theaterThumbs.length) {
       img: "assets/work-color-grading.webp",
       video: "https://www.youtube.com/embed/zfupyAZHkVg",
       duration: "01:00",
-      tags: [{ text: "DaVinci Resolve" }, { key: "specialty.colorGrading" }],
+      quality: "4K",
+      tool: "DaVinci Resolve",
+      cats: [{ key: "specialty.colorGrading" }],
       titleKey: "work.color1.title",
+      originKey: "work.color1.origin",
       altKey: "work.color1.alt",
-      briefKey: "work.color1.brief",
-      approachKey: "work.color1.approach",
-      outcomeKey: "work.color1.outcome",
+      summaryKey: "work.color1.summary",
     },
     {
       id: "faceless",
@@ -909,12 +943,14 @@ if (theaterStage && theaterThumbs.length) {
       img: "assets/work-faceless.webp",
       video: "https://www.youtube.com/embed/pL4peK2TFtE",
       duration: "01:18",
-      tags: [{ text: "✦ DaVinci Resolve + AI", ai: true }, { key: "work.tag.visualRhythm" }],
+      quality: "4K",
+      tool: "✦ DaVinci Resolve + AI",
+      ai: true,
+      cats: [{ key: "work.tag.visualRhythm" }, { key: "specialty.motionGraphics" }],
       titleKey: "work.faceless.title",
+      originKey: "work.faceless.origin",
       altKey: "work.faceless.alt",
-      briefKey: "work.faceless.brief",
-      approachKey: "work.faceless.approach",
-      outcomeKey: "work.faceless.outcome",
+      summaryKey: "work.faceless.summary",
     },
     {
       id: "camera3d",
@@ -922,34 +958,49 @@ if (theaterStage && theaterThumbs.length) {
       img: "assets/work-camera3d.webp",
       video: "https://www.youtube.com/embed/KQ8s-2CwAxE",
       duration: "01:02",
-      tags: [{ text: "✦ DaVinci Resolve + AI", ai: true }, { key: "about.skill.motion3d" }],
+      quality: "4K",
+      tool: "✦ DaVinci Resolve + AI",
+      ai: true,
+      cats: [{ key: "about.skill.motion3d" }, { key: "work.tag.dataMotion" }],
       titleKey: "work.camera3d.title",
+      originKey: "work.camera3d.origin",
       altKey: "work.camera3d.alt",
-      briefKey: "work.camera3d.brief",
-      approachKey: "work.camera3d.approach",
-      outcomeKey: "work.camera3d.outcome",
+      summaryKey: "work.camera3d.summary",
     },
   ];
 
+  const ambienceEl = $("#theaterAmbience");
   const imgEl = $("#theaterImg");
   const counterEl = $("#workCounter");
+  const qualityEl = $("#theaterQuality");
   const durEl = $("#theaterDuration");
+  const toolEl = $("#theaterTool");
   const tagsEl = $("#theaterTags");
   const titleEl = $("#theaterTitle");
-  const caseEl = $("#theaterCase");
-  const briefEl = $("#theaterBrief");
-  const approachEl = $("#theaterApproach");
-  const outcomeEl = $("#theaterOutcome");
-  const vaultDescEl = $("#theaterVaultDesc");
+  const originEl = $("#theaterOrigin");
+  const descEl = $("#theaterDesc");
   const playBtn = $("#theaterPlayBtn");
-  const vaultBtn = $("#theaterVaultBtn");
+  const watchTextBtn = $("#theaterWatchText");
   const shortcutBtn = $("#theaterDriveShortcut");
   const prevBtn = $("#workPrev");
   const nextBtn = $("#workNext");
 
-  let activeIdx = 1; // Default to Video 11 (SFX & UI Motion) so the theater opens on vivid imagery
+  let activeIdx = 1;
   let switchTimer = null;
+  let autoTimer = null;
+  let userPaused = false;
   const pad2 = (n) => String(n).padStart(2, "0");
+
+  const openCurrentItem = (trigger = playBtn) => {
+    const item = theaterProjects[activeIdx];
+    if (!item) return;
+    if (item.type === "vault") {
+      trackEvent("contact_click", { label: "Google Drive Archive" });
+      window.open(item.href, "_blank", "noopener");
+    } else {
+      openModal(item.video, translate(item.titleKey), trigger);
+    }
+  };
 
   const renderTheater = (idx, { animate = true, scrollThumb = false } = {}) => {
     activeIdx = (idx + theaterProjects.length) % theaterProjects.length;
@@ -959,45 +1010,39 @@ if (theaterStage && theaterThumbs.length) {
       const isVault = item.type === "vault";
       theaterStage.classList.toggle("is-vault", isVault);
       if (counterEl) counterEl.textContent = `${pad2(activeIdx + 1)} / ${pad2(theaterProjects.length)}`;
+      if (qualityEl) qualityEl.textContent = item.quality;
       if (durEl) durEl.textContent = item.duration;
+      if (toolEl) {
+        toolEl.textContent = item.tool;
+        toolEl.classList.toggle("is-ai", Boolean(item.ai));
+      }
       if (titleEl) titleEl.textContent = translate(item.titleKey);
+      if (originEl) originEl.textContent = translate(item.originKey);
+      if (descEl) descEl.textContent = translate(item.summaryKey);
 
       if (tagsEl) {
         tagsEl.innerHTML = "";
-        item.tags.forEach((t) => {
+        item.cats.forEach((c) => {
           const li = document.createElement("li");
-          if (t.ai) li.className = "tag-ai";
-          li.textContent = t.key ? translate(t.key) : t.text;
+          li.textContent = c.key ? translate(c.key) : c.text;
           tagsEl.append(li);
         });
       }
 
       if (isVault) {
-        if (caseEl) caseEl.hidden = true;
-        if (vaultDescEl) {
-          vaultDescEl.hidden = false;
-          vaultDescEl.textContent = translate(item.descKey);
-        }
-        if (playBtn) playBtn.hidden = true;
-        if (vaultBtn) vaultBtn.hidden = false;
-        if (shortcutBtn) shortcutBtn.hidden = true;
+        if (ambienceEl) ambienceEl.style.backgroundImage = "";
+        if (watchTextBtn) watchTextBtn.textContent = translate("work.vault.cta");
       } else {
         if (imgEl) {
           imgEl.src = item.img;
           imgEl.alt = translate(item.altKey);
         }
-        if (caseEl) caseEl.hidden = false;
-        if (briefEl) briefEl.textContent = translate(item.briefKey);
-        if (approachEl) approachEl.textContent = translate(item.approachKey);
-        if (outcomeEl) outcomeEl.textContent = translate(item.outcomeKey);
-        if (vaultDescEl) vaultDescEl.hidden = true;
+        if (ambienceEl) ambienceEl.style.backgroundImage = `url("${item.img}")`;
         if (playBtn) {
-          playBtn.hidden = false;
           playBtn.dataset.video = item.video;
           playBtn.dataset.title = translate(item.titleKey);
         }
-        if (vaultBtn) vaultBtn.hidden = true;
-        if (shortcutBtn) shortcutBtn.hidden = false;
+        if (watchTextBtn) watchTextBtn.textContent = translate("work.watchVideo");
       }
 
       theaterThumbs.forEach((btn, i) => {
@@ -1019,51 +1064,92 @@ if (theaterStage && theaterThumbs.length) {
       applyContent();
       theaterStage.classList.remove("is-switching");
       switchTimer = null;
-    }, 170);
+    }, 160);
   };
 
   window.syncWorkTheaterLanguage = () => renderTheater(activeIdx, { animate: false });
 
-  theaterThumbs.forEach((btn, i) => {
-    btn.addEventListener("click", () => renderTheater(i, { animate: true, scrollThumb: true }));
-  });
-  prevBtn?.addEventListener("click", () => renderTheater(activeIdx - 1, { animate: true, scrollThumb: true }));
-  nextBtn?.addEventListener("click", () => renderTheater(activeIdx + 1, { animate: true, scrollThumb: true }));
-
-  playBtn?.addEventListener("click", () => {
-    if (playBtn.dataset.video) openModal(playBtn.dataset.video, playBtn.dataset.title, playBtn);
-  });
-
-  // Clicking empty right-side backdrop opens the active video
-  theaterStage.addEventListener("click", (event) => {
-    if (event.target.closest("button, a")) return;
-    const current = theaterProjects[activeIdx];
-    if (current?.type === "video") {
-      openModal(current.video, translate(current.titleKey), playBtn);
+  const stopAutoRotate = () => {
+    if (autoTimer) {
+      window.clearInterval(autoTimer);
+      autoTimer = null;
     }
+  };
+  const startAutoRotate = () => {
+    if (reducedMotion.matches || userPaused || autoTimer) return;
+    autoTimer = window.setInterval(() => {
+      if (modal?.getAttribute("aria-hidden") === "false") return;
+      renderTheater(activeIdx + 1, { animate: true, scrollThumb: false });
+    }, 7000);
+  };
+
+  theaterThumbs.forEach((btn, i) => {
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      userPaused = true;
+      stopAutoRotate();
+      renderTheater(i, { animate: true, scrollThumb: true });
+    });
   });
 
-  // Touch swipe on the large theater stage for mobile
+  prevBtn?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    userPaused = true;
+    stopAutoRotate();
+    renderTheater(activeIdx - 1, { animate: true, scrollThumb: true });
+  });
+
+  nextBtn?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    userPaused = true;
+    stopAutoRotate();
+    renderTheater(activeIdx + 1, { animate: true, scrollThumb: true });
+  });
+
+  playBtn?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    openCurrentItem(playBtn);
+  });
+
+  watchTextBtn?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    openCurrentItem(watchTextBtn);
+  });
+
+  shortcutBtn?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    trackEvent("contact_click", { label: "Google Drive Archive" });
+  });
+
+  // Bấm vào bất kỳ đâu trên ảnh lớn / sân khấu là phát video ngay (hoặc mở Drive nếu đang chọn Drive)
+  theaterStage.addEventListener("click", (event) => {
+    if (event.target.closest("button, a, .theater-thumbs")) return;
+    openCurrentItem(playBtn);
+  });
+
+  theaterStage.addEventListener("mouseenter", stopAutoRotate);
+  theaterStage.addEventListener("mouseleave", startAutoRotate);
+
   let touchStartX = 0;
   let touchStartY = 0;
   theaterStage.addEventListener("touchstart", (event) => {
+    if (event.target.closest(".theater-thumbs")) return;
     touchStartX = event.changedTouches[0].clientX;
     touchStartY = event.changedTouches[0].clientY;
   }, { passive: true });
   theaterStage.addEventListener("touchend", (event) => {
+    if (event.target.closest(".theater-thumbs")) return;
     const dx = event.changedTouches[0].clientX - touchStartX;
     const dy = event.changedTouches[0].clientY - touchStartY;
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      userPaused = true;
+      stopAutoRotate();
       renderTheater(activeIdx + (dx < 0 ? 1 : -1), { animate: true, scrollThumb: true });
     }
   }, { passive: true });
 
-  // Track Drive shortcut clicks
-  [vaultBtn, shortcutBtn].filter(Boolean).forEach((link) => {
-    link.addEventListener("click", () => trackEvent("contact_click", { label: "Google Drive Archive" }));
-  });
-
   renderTheater(activeIdx, { animate: false });
+  startAutoRotate();
 }
 
 /* ---------- Touch/Mobile scroll-active hover mirror (smooth IntersectionObserver) ---------- */
